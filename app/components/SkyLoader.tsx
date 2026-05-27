@@ -453,7 +453,7 @@ export default function SkyLoader({ loading }: SkyLoaderProps) {
         <rect id="pb" x="0" y="395" height="5" fill="rgba(80,180,255,0.55)" width="0"/>
 
         {/* text */}
-        <text id="ldt" x="340" y="346" textAnchor="middle" fontSize="10" fill="white" fontFamily="var(--font-sans)" letterSpacing="4">LOADING</text>
+        <text id="ldt" x="340" y="346" textAnchor="middle" fontSize="10" fill="white" fontFamily="var(--font-sans)" letterSpacing="4">UNDER CONSTRUCTION</text>
         <text id="td"  x="340" y="362" textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.28)" fontFamily="var(--font-mono,monospace)" letterSpacing="1">12:00</text>
       </svg>
     </div>
