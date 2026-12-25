@@ -1,7 +1,14 @@
 /**
  * Everything the site says. Facts here match the repo audit; if a project's status changes, this is the file to edit.
  */
+import type { StaticImageData } from "next/image";
 import type { Gesture } from "@/components/wave/Hand";
+// imported, not linked, so each screen comes with a tiny blurred copy to show while it loads
+import relayhelp from "@/public/work/relayhelp.jpg";
+import relayhelpPhone from "@/public/work/relayhelp-phone.jpg";
+import honeybyte from "@/public/work/honeybyte.jpg";
+import honeybytePhone from "@/public/work/honeybyte-phone.jpg";
+import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
 
 export const wave = {
   name: "Wave",
@@ -26,9 +33,9 @@ export interface Work {
   icon: string;
   /** the project's own colour */
   brand: string;
-  shot?: { src: string; alt: string };
+  shot?: { src: StaticImageData; alt: string };
   /** the same product at phone size */
-  phone?: string;
+  phone?: StaticImageData;
   /** before and after, one line each */
   before: string;
   after: string;
@@ -50,8 +57,8 @@ export const work: Work[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "Prisma", "Postgres", "Redis"],
     icon: "/icons/relayhelp.svg",
     brand: "#CE203A",
-    phone: "/work/relayhelp-phone.jpg",
-    shot: { src: "/work/relayhelp.jpg", alt: "RelayHelp home page: Reply to customers like you reply to your team" },
+    phone: relayhelpPhone,
+    shot: { src: relayhelp, alt: "RelayHelp home page: Reply to customers like you reply to your team" },
     link: { label: "relayhelp.dev", href: "https://relayhelp.dev" },
     count: "one",
     story: [
@@ -156,7 +163,7 @@ export const work: Work[] = [
     stack: ["TypeScript", "VS Code API", "Docker", "Traefik"],
     icon: "/icons/rdk.svg",
     brand: "#1A1917",
-    shot: { src: "/work/remote-dev-kit.jpg", alt: "Remote Dev Kit listed on the Visual Studio Marketplace" },
+    shot: { src: remoteDevKit, alt: "Remote Dev Kit listed on the Visual Studio Marketplace" },
     link: {
       label: "Get it for VS Code",
       href: "https://marketplace.visualstudio.com/items?itemName=wavestudio.remote-dev-kit",
@@ -194,8 +201,8 @@ export const work: Work[] = [
     stack: ["Python", "Django", "Postgres", "Celery", "Redis"],
     icon: "/icons/honeybyte.png",
     brand: "#F5A623",
-    phone: "/work/honeybyte-phone.jpg",
-    shot: { src: "/work/honeybyte.jpg", alt: "Honeybyte home page: Digital safety habits, one lesson at a time" },
+    phone: honeybytePhone,
+    shot: { src: honeybyte, alt: "Honeybyte home page: Digital safety habits, one lesson at a time" },
     link: { label: "honeybyteapp.com", href: "https://www.honeybyteapp.com" },
     count: "five",
     story: [
