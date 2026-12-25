@@ -1,4 +1,4 @@
-import { site, views } from "@/data/site";
+import { wave, work } from "@/data/wave";
 
 export const SITE_URL = "https://wavedidwhat.com";
 
@@ -8,37 +8,36 @@ export const SITE_URL = "https://wavedidwhat.com";
  * keyword list.
  */
 export const DESCRIPTION =
-  "Product engineer building full-stack products end to end: design, schema, frontend, automation and deploy. Selected work, contract engagements and open source.";
+  "I'm Wave. I bring products to life as a product engineer and technical lead in Lagos. See my work and tell me what you're building.";
 
-export const TITLE = `${site.name} · product engineer`;
+export const TITLE = "Wave · Product engineer and technical lead";
 
 /** structured data, so search engines can render an entity rather than a page */
 export function personJsonLd() {
-  const projects = views
-    .filter((v) => v.kind === "project" && v.links?.length)
-    .slice(0, 12)
-    .map((v) => ({
-      "@type": "CreativeWork",
-      name: v.title,
-      description: v.body[0]?.slice(0, 180),
-      url: v.links?.[0]?.href,
-    }));
+  const projects = work.map((w) => ({
+    "@type": "CreativeWork",
+    name: w.name,
+    description: w.line,
+    url: `${SITE_URL}/work/${w.slug}`,
+  }));
 
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: site.name,
-    alternateName: site.handle,
+    name: wave.name,
     url: SITE_URL,
-    email: `mailto:${site.email}`,
-    jobTitle: "Product Engineer",
+    email: `mailto:${wave.email}`,
+    jobTitle: ["Product Engineer", "Technical Lead"],
     description: DESCRIPTION,
+    homeLocation: { "@type": "City", name: "Lagos" },
     sameAs: [
       "https://github.com/Enochthedev",
       "https://youtube.com/@wavedidwhat",
     ],
     knowsAbout: [
-      "Full-stack engineering",
+      "Product engineering",
+      "Technical leadership",
+      "Product development",
       "Backend systems",
       "TypeScript",
       "Next.js",

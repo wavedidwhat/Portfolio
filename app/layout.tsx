@@ -1,21 +1,22 @@
-import type { Metadata } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Old_Standard_TT, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DESCRIPTION, SITE_URL, TITLE, personJsonLd } from "@/lib/seo";
-import "./globals.css";
+import "./wave.css";
 
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const display = Anybody({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "block", variable: "--font-display" });
+const text = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-text" });
+const print = Old_Standard_TT({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-print" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: `%s · ${TITLE}`,
+    template: "%s · Wave",
   },
   description: DESCRIPTION,
-  applicationName: "wavedidwhat",
+  applicationName: "Wave",
   authors: [{ name: "Wave", url: SITE_URL }],
   creator: "Wave",
   keywords: [
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "wavedidwhat",
+    siteName: "Wave",
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_GB",
@@ -56,11 +57,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, address: false, email: false },
 };
 
-/**
- * Resolve the theme before first paint so a dark-mode visitor never sees the
- * light background flash. Must stay inline and blocking.
- */
-const noFlash = `(function(){try{var s=localStorage.getItem("wave-theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",s||(d?"dark":"light"))}catch(e){document.documentElement.setAttribute("data-theme","light")}})()`;
+export const viewport: Viewport = { themeColor: "#2A4190" };
 
 export default function RootLayout({
   children,
@@ -68,11 +65,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: noFlash }} />
-      </head>
-      <body data-view="home" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable} ${print.variable}`}>
+      <body suppressHydrationWarning>
         {children}
         {/* structured data: lets search engines render an entity, not just a page */}
         <script
