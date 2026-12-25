@@ -19,7 +19,7 @@ function Device({ work }: { work: Work }) {
   return (
     <div className="tablet">
       {work.shot
-        ? <Image src={work.shot.src} alt={work.shot.alt} width={1440} height={900} sizes="(max-width:760px) 92vw, 60vw" />
+        ? <Image src={work.shot.src} alt={work.shot.alt} placeholder="blur" sizes="(max-width:760px) 92vw, 60vw" />
         : <SixWays />}
     </div>
   );
@@ -45,7 +45,7 @@ export function Stage({ work, wide = false }: { work: Work; wide?: boolean }) {
       <div className="stage__thing">
         <Device work={work} />
         {work.phone && (
-          <div className="phone"><Image src={work.phone} alt={`${work.name} on a phone`} width={780} height={1688} sizes="22vw" /></div>
+          <div className="phone"><Image src={work.phone} alt={`${work.name} on a phone`} placeholder="blur" sizes="22vw" /></div>
         )}
       </div>
     </div>
