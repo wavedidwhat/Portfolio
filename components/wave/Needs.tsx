@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { mail, needs } from "@/data/wave";
+import { chat, mail, needs, wave } from "@/data/wave";
 import { Hand } from "./Hand";
 
 export function Needs() {
@@ -38,7 +38,11 @@ export function Needs() {
             {n.proof}{" "}
             {n.proofLink && <Link href={n.proofLink.href}>{n.proofLink.label}</Link>}
           </p>
-          <a className="btn" href={mail(n.subject)}>{n.cta}</a>
+          <div className="row">
+            <a className="btn" href={wave.whatsapp ? chat(`Hi Wave. ${n.ask}.`) : mail(n.subject)}>{n.cta}</a>
+            {wave.call && <a className="btn btn--quiet" href={wave.call}>Book a call</a>}
+            {wave.whatsapp && <a className="needs__mail" href={mail(n.subject)}>or email me</a>}
+          </div>
         </div>
       </div>
     </section>

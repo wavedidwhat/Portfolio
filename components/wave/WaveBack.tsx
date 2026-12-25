@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { mail, wave } from "@/data/wave";
+import { chat, mail, wave } from "@/data/wave";
 import { Clock } from "./Clock";
 import { Hand } from "./Hand";
 import { Title } from "./Title";
@@ -22,10 +22,14 @@ export function WaveBack() {
       <Title as="h2" lines={["Wave", "back."]} className="back__title" />
       <Hand gesture="five" x={0} zoom={0.94} greets wavesBack small={{ x: 0, zoom: 0.62 }} />
       <div className="back__say">
-        <a className="btn btn--big" href={mail("Hi Wave")}>Email me</a>
-        <button className="btn btn--quiet" onClick={copy}>
-          <span aria-live="polite">{copied ? "Copied" : "Copy my address"}</span>
-        </button>
+        {wave.whatsapp && <a className="btn btn--big" href={chat("Hi Wave. ")}>WhatsApp me</a>}
+        {wave.call && <a className={wave.whatsapp ? "btn" : "btn btn--big"} href={wave.call}>Book a call</a>}
+        <a className={wave.whatsapp || wave.call ? "btn btn--quiet" : "btn btn--big"} href={mail("Hi Wave")}>Email me</a>
+        {!wave.whatsapp && !wave.call && (
+          <button className="btn btn--quiet" onClick={copy}>
+            <span aria-live="polite">{copied ? "Copied" : "Copy my address"}</span>
+          </button>
+        )}
       </div>
       <Clock />
       <footer className="foot">

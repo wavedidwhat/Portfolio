@@ -6,6 +6,9 @@ import type { Gesture } from "@/components/wave/Hand";
 export const wave = {
   name: "Wave",
   email: "wavedidwhat@gmail.com",
+  /** quicker ways to reach me. Leave one empty and its button doesn't show */
+  whatsapp: "", // digits only, with the country code
+  call: "", // booking page, e.g. Cal.com
   city: "Lagos",
   github: "https://github.com/Enochthedev",
   youtube: "https://youtube.com/@wavedidwhat",
@@ -294,6 +297,10 @@ export const needs: Need[] = [
     subject: "Just being nosy",
   },
 ];
+
+/** opens WhatsApp with the first message already written */
+export const chat = (message: string) =>
+  `https://wa.me/${wave.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const mail = (subject: string) =>
   `mailto:${wave.email}?subject=${encodeURIComponent(subject)}`;

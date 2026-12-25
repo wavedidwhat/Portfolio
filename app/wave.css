@@ -525,3 +525,15 @@ h1, h2, h3 {
   .hero__say .row { flex-wrap: nowrap; gap: 0.5rem; }
   .hero__say .btn { padding-inline: 0.6rem; font-size: 0.95rem; white-space: nowrap; }
 }
+
+.needs__mail { padding: 0.8rem 0.4rem; font-weight: 600; }
+.needs__answer .btn--quiet { border-color: var(--mist); color: var(--cloth); }
+.needs__answer .btn--quiet:hover { background: var(--cloth); color: var(--ink); }
+@media (max-width: 900px) {
+  .back__say:has(> :nth-child(3)) { flex-wrap: nowrap; gap: 0.5rem; }
+  .back__say:has(> :nth-child(3)) .btn { min-height: 3.25rem; padding-inline: 0.85rem; font-size: 0.95rem; white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  .back__say:has(> :nth-child(3)) { gap: 0.35rem; }
+  .back__say:has(> :nth-child(3)) .btn { padding-inline: 0.6rem; font-size: 0.9rem; }
+}

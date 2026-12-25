@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { mail } from "@/data/wave";
 
 export function Mark() {
   return (
@@ -20,7 +19,7 @@ export function Nav() {
         <Link href="/#work">My work</Link>
         <Link href="/#who">About me</Link>
         <Link href="/#needs">What I can do for you</Link>
-        <a className="nav__cta" href={mail("Hi Wave")}>Say hi</a>
+        <Link className="nav__cta" href="/#hi">Say hi</Link>
       </nav>
     </header>
   );
