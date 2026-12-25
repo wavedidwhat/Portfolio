@@ -23,7 +23,7 @@ export function Also() {
                 <>
                   <span className="also__name">{a.name}</span>
                   <span className="also__line">{a.line}<small>{a.whose}</small></span>
-                  {a.print && <img src={`/wave/print-${a.print}.webp`} alt="" loading="lazy" />}
+                  {a.print && <img src={`/wave/print-${a.print}-s.webp`} alt="" loading="lazy" />}
                 </>
               );
               const show = () => a.print && setShown(a.print);
@@ -36,7 +36,7 @@ export function Also() {
           </ul>
         </div>
         <div className="also__print" aria-hidden="true">
-          {shown && <img key={shown} src={`/wave/print-${shown}.webp`} alt="" />}
+          {shown && <img key={shown} src={`/wave/print-${shown}.webp`} alt="" loading="lazy" />}
         </div>
       </div>
     </section>

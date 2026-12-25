@@ -1,6 +1,7 @@
 import { wave, work } from "@/data/wave";
 
-export const SITE_URL = "https://wavedidwhat.com";
+/** the address the domain settles on. The bare one redirects here, and link previews can trip over that */
+export const SITE_URL = "https://www.wavedidwhat.com";
 
 /**
  * Search snippets get cut around 155 characters, so the sentence that matters

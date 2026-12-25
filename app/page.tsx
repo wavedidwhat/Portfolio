@@ -21,7 +21,7 @@ export default function Page() {
           <div className="who__board">
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/wave/print-launch.webp" alt="A crew building a wooden ship on the beach, while people sit and watch" width={1731} height={1152} loading="lazy" />
+              <img src="/wave/print-launch.webp" srcSet="/wave/print-launch-s.webp 646w, /wave/print-launch.webp 1292w" sizes="(max-width: 760px) 50vw, 62vw" alt="A crew building a wooden ship on the beach, while people sit and watch" width={1731} height={1152} loading="lazy" />
               <figcaption>Winslow Homer, &ldquo;Ship-Building, Gloucester Harbor&rdquo;, 1873</figcaption>
             </figure>
             {clippings.map((c) => (

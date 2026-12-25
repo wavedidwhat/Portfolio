@@ -35,7 +35,7 @@ export function Count() {
         // copied a little before it is needed, and again if a picture or the hand has changed since
         const last = sheets.current.at(-1)!, hand = el.querySelector<HTMLImageElement>(".count__hand img");
         const pics = [...last.querySelectorAll("img")].map((i) => i.complete && i.naturalWidth);
-        const now = [canvas.current!.clientWidth, canvas.current!.clientHeight, hand?.src, hand?.complete, ...pics].join();
+        const now = [canvas.current!.clientWidth, canvas.current!.clientHeight, hand?.currentSrc, hand?.complete, ...pics].join();
         if (copied !== now) { paper.snap(last, hand); copied = now; }
         if (on) paper.draw(k);
       }
@@ -76,7 +76,7 @@ export function Count() {
   return (
     <section className="count" id="work" ref={ref} aria-labelledby="count-title">
       <div className="count__hand">
-        <div><Hand gesture={work[at]?.count ?? "fist"} x={0} zoom={1} /></div>
+        <div><Hand gesture={work[at]?.count ?? "fist"} x={0} zoom={1} next={work.map((w) => w.count)} /></div>
       </div>
       <header className="sheet sheet--intro">
         <h2 id="count-title">I&apos;ve done a lot, but let me count on one hand.</h2>
@@ -87,7 +87,7 @@ export function Count() {
             <article className="did">
               <p className="did__name">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={w.icon} alt="" width={36} height={36} />
+                <img src={w.icon} alt="" width={36} height={36} loading="lazy" />
                 {w.name}
               </p>
               <h3><Link href={`/work/${w.slug}`}>{w.did}</Link></h3>
