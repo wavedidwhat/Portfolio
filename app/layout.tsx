@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Anybody, Old_Standard_TT, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Retry } from "@/components/wave/Retry";
 import { DESCRIPTION, SITE_URL, TITLE, personJsonLd } from "@/lib/seo";
 import "./wave.css";
 
-const display = Anybody({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "block", variable: "--font-display" });
-const text = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-text" });
-const print = Old_Standard_TT({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-print" });
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], display: "block", variable: "--font-display" });
+const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-text" });
+const print = Old_Standard_TT({ subsets: ["latin"], weight: ["400", "700"], preload: false, variable: "--font-print" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,6 +74,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
+        <Retry />
         <Analytics />
         <SpeedInsights />
       </body>

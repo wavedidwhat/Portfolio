@@ -21,7 +21,7 @@ export function Needs() {
 
   return (
     <section className="needs cut" id="needs" aria-labelledby="needs-title">
-      <Hand gesture={n.gesture} x={0.3} zoom={0.92} small={{ x: 0.12, zoom: 1 }} />
+      <Hand gesture={n.gesture} next={needs.map((x) => x.gesture)} x={0.3} zoom={0.92} small={{ x: 0.12, zoom: 1 }} />
       <div className="needs__body">
         <h2 id="needs-title">Enough about me. What&apos;s going on with you?</h2>
         <div className="needs__asks" role="tablist" aria-label="Your situation" aria-orientation="vertical" onKeyDown={onKey}>

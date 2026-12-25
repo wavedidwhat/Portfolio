@@ -18,25 +18,50 @@ interface Props {
   small?: { x?: number; zoom?: number };
   /** wave the pointer side to side and it waves back */
   wavesBack?: boolean;
+  /** gestures it will change to */
+  next?: Gesture[];
 }
 
-const ALL: Gesture[] = ["open", "one", "two", "three", "four", "five", "fist", "pinch", "shaka"];
+const SIZES = "(max-width: 760px) 38vw, 34vw";
+const srcSet = (g: Gesture) => `/wave/hand-${g}-s.webp 500w, /wave/hand-${g}.webp 1000w`;
+const fetchHand = (g: Gesture) => {
+  const img = new Image();
+  img.sizes = SIZES;
+  img.srcset = srcSet(g);
+  return img;
+};
 
 /** A printed paper hand, coming up from the bottom edge. A new gesture swaps the cutout, like stop motion. */
-export function Hand({ gesture = "open", x = 0, zoom = 1, greets = false, small, wavesBack = false }: Props) {
+export function Hand({ gesture = "open", x = 0, zoom = 1, greets = false, small, wavesBack = false, next }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [waves, setWaves] = useState(0);
+  const [first] = useState(gesture);
+  const [shown, setShown] = useState(gesture);
 
-  // the other cutouts, ready before they are needed
+  // the cutouts it will need, fetched once the page itself is in
+  const list = next?.join();
   useEffect(() => {
+    if (!list) return;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      ALL.forEach((g) => { new Image().src = `/wave/hand-${g}.webp`; });
+      const get = () => (list.split(",") as Gesture[]).forEach(fetchHand);
+      if (document.readyState === "complete") get();
+      else window.addEventListener("load", get, { once: true });
     }, { rootMargin: "60%" });
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
-  }, []);
+  }, [list]);
+
+  // hold the old pose until the new one has arrived, so the hand never goes missing
+  useEffect(() => {
+    let live = true;
+    const img = fetchHand(gesture);
+    const swap = () => { if (live) setShown(gesture); };
+    if (img.complete) swap();
+    else img.onload = img.onerror = swap;
+    return () => { live = false; };
+  }, [gesture]);
 
   useEffect(() => {
     if (!wavesBack) return;
@@ -69,7 +94,8 @@ export function Hand({ gesture = "open", x = 0, zoom = 1, greets = false, small,
     <div className="hand" ref={ref} style={style} aria-hidden="true">
       <div className="hand__stand">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={`${gesture}-${waves}`} src={`/wave/hand-${gesture}.webp`} alt="" width={1000} height={1500}
+        <img key={`${shown}-${waves}`} loading={shown === first && !waves ? "lazy" : "eager"}
+          sizes={SIZES} srcSet={srcSet(shown)} src={`/wave/hand-${shown}.webp`} alt="" width={1000} height={1500}
           data-greets={greets} data-waved={waves > 0} />
       </div>
     </div>

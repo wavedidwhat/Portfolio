@@ -14,6 +14,7 @@ const JOINTS = [[640, 640], [1290, 540], [1900, 420], [2220, 160], [2560, 190], 
 export function Reach({ onTouch }: { onTouch?: () => void }) {
   const [touch, setTouch] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const plan = useRef<HTMLImageElement>(null);
   const told = useRef(onTouch);
   told.current = onTouch;
 
@@ -24,6 +25,8 @@ export function Reach({ onTouch }: { onTouch?: () => void }) {
     // touches by itself, holds, lets go, and tries the next one
     let timer = 0;
     const beat = (on: boolean) => {
+      // nothing to bring to life until its picture is here
+      if (on && !plan.current?.naturalWidth) { timer = window.setTimeout(() => beat(true), 300); return; }
       setTouch(on);
       timer = window.setTimeout(() => beat(!on), on ? 9000 : 3200);
     };
@@ -59,11 +62,11 @@ export function Reach({ onTouch }: { onTouch?: () => void }) {
           {JOINTS.map(([x, y]) => <circle key={x} cx={x} cy={y} r={20} />)}
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/wave/arm-plan.webp" alt="" width={2223} height={783} />
+        <img ref={plan} src="/wave/arm-plan.webp" srcSet="/wave/arm-plan-s.webp 1111w, /wave/arm-plan.webp 2223w" sizes="(max-width: 760px) 60vw, 64vw" alt="" width={2223} height={783} fetchPriority="high" />
       </div>
       <div className="reach__arm reach__arm--maker">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/wave/arm-maker.webp" alt="" width={1820} height={910} fetchPriority="high" />
+        <img src="/wave/arm-maker.webp" srcSet="/wave/arm-maker-s.webp 910w, /wave/arm-maker.webp 1820w" sizes="(max-width: 760px) 50vw, 52vw" alt="" width={1820} height={910} fetchPriority="high" />
       </div>
     </div>
   );
