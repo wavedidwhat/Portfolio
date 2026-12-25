@@ -8,7 +8,7 @@ export const wave = {
   email: "wavedidwhat@gmail.com",
   /** quicker ways to reach me. Leave one empty and its button doesn't show */
   whatsapp: "", // digits only, with the country code
-  call: "", // booking page, e.g. Cal.com
+  call: "https://cal.com/enoch-omosebi", // booking page, e.g. Cal.com
   city: "Lagos",
   github: "https://github.com/Enochthedev",
   youtube: "https://youtube.com/@wavedidwhat",
