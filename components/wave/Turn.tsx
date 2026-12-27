@@ -10,7 +10,7 @@ const TIME = 620;
 /** how far it may go before the next page has arrived */
 const HOLD = 0.1;
 
-/** Opening a project scrunches up the page you are on, and the next one is already lying underneath. */
+/** Opening or leaving a project scrunches up the page you are on, and the next one is already lying underneath. */
 export function Turn() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const arrived = useRef(true);
@@ -29,7 +29,8 @@ export function Turn() {
       const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href]");
       if (!paper || !a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
       const to = new URL(a.href);
-      if (to.origin !== location.origin || !to.pathname.startsWith("/work/") || to.pathname === location.pathname) return;
+      if (to.origin !== location.origin || to.pathname === location.pathname) return;
+      if (!to.pathname.startsWith("/work/") && !("turn" in a.dataset)) return;
       try {
         paper.snap(paintScreen);
         paper.draw(0);
@@ -38,7 +39,7 @@ export function Turn() {
       cancelAnimationFrame(raf);
       el.dataset.on = "true";
       arrived.current = false;
-      router.push(to.pathname);
+      router.push(to.pathname + to.hash);
 
       let k = 0, last = performance.now();
       const began = last;

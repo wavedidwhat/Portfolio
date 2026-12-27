@@ -250,19 +250,144 @@ export const work: Work[] = [
   },
 ];
 
-/** also did: one line each, honest about whose it was. `print` is optional: an old print that puns on the name */
-export const also: { name: string; print?: string; line: string; whose: string; href?: string }[] = [
-  { name: "Shipper", print: "shipper", line: "The layer that puts customers' apps on their own web addresses", whose: "Contract, larger team", href: "https://shipper.now" },
-  { name: "GIGA", print: "giga", line: "Backend for shopping, rides, deliveries, hotels and payments, behind one gateway", whose: "Contract" },
-  { name: "Mintro", print: "mintro", line: "Shows contractors which jobs actually make money", whose: "Contract", href: "https://mintro-pi.vercel.app" },
-  { name: "Bean Studio", print: "bean", line: "Discord bot and a fast Rust engine for NFT launches", whose: "Contract", href: "https://beanstudio.xyz" },
-  { name: "CourierX", line: "One email API in front of six providers. When one goes down, the next picks it up", whose: "Mine" },
-  { name: "A wedding site", print: "wedding", line: "Invite only. Guests type a code, the wax seal breaks, and each group sees its own version of the day", whose: "Private, for a couple in Lagos" },
-  { name: "nullApt", print: "nullapt", line: "A package manager for AI skills: signed, sandboxed, works offline", whose: "Mine, open source", href: "https://github.com/nullapt/nullapt" },
-  { name: "Peeksy", print: "peeksy", line: "Short links with previews you design", whose: "Mine" },
-  { name: "Tiximo", print: "tiximo", line: "A chat bot that finds concerts and parties near you", whose: "Mine" },
-  { name: "Collabo", print: "collabo", line: "Where creatives find each other and make things together", whose: "Mine, MVP" },
-  { name: "HQ", print: "hq", line: "The app that runs everything else on this page", whose: "Mine, daily use" },
+/** Everything that didn't fit on one hand. Each has a row in the list and a page of its own at /work/<slug>. */
+export interface Side {
+  /** also names its pictures: logo-<slug>.webp, and print-<slug>.webp if it has an old print */
+  slug: string;
+  name: string;
+  print?: boolean;
+  /** no logo yet, so its sticker is cut from the print. Add the logo with tools/cutouts/stickers.py and drop this */
+  noLogo?: boolean;
+  /** the row in the list, and the first thing the page says */
+  line: string;
+  whose: string;
+  /** the page's headline */
+  did: string;
+  part: string;
+  stack: string[];
+  before: string;
+  after: string;
+  /** how using it goes, in order */
+  steps: string[];
+  link?: { label: string; href: string };
+}
+
+export const also: Side[] = [
+  {
+    slug: "shipper", name: "Shipper", print: true, whose: "Contract, larger team",
+    line: "The layer that puts customers' apps on their own web addresses",
+    did: "Your app deserves its own front door.",
+    part: "Custom web addresses, from checking who owns one to sending visitors to the right app",
+    stack: ["TypeScript", "Cloudflare Workers", "Next.js", "Prisma"],
+    before: "The app is yours. The address says it's somebody else's.",
+    after: "Type the name you own, and your app opens.",
+    steps: ["A customer adds the web address they own.", "Shipper checks it's really theirs.", "Somebody types that address.", "The right app answers."],
+    link: { label: "shipper.now", href: "https://shipper.now" },
+  },
+  {
+    slug: "giga", name: "GIGA", print: true, noLogo: true, whose: "Contract",
+    line: "Backend for shopping, rides, deliveries, hotels and payments, behind one gateway",
+    did: "Five businesses walk up to one door. It knows them all.",
+    part: "The backend. The app people see was built by someone else",
+    stack: ["TypeScript", "Express", "Postgres", "Redis", "BullMQ"],
+    before: "One big system, everything leaning on everything.",
+    after: "Separate services, moved one at a time without the app noticing.",
+    steps: ["The app asks for a ride, a room or a refund.", "It always knocks on the same door.", "The gateway finds the service that can help.", "If one service is down, the others carry on."],
+  },
+  {
+    slug: "mintro", name: "Mintro", print: true, whose: "Contract",
+    line: "Shows contractors which jobs actually make money",
+    did: "Busy isn't the same as making money.",
+    part: "Backend, and the AI that sorts the transactions",
+    stack: ["Supabase", "Postgres", "Deno", "Plaid"],
+    before: "A pile of receipts and a feeling that it went well.",
+    after: "The jobs that paid, and the ones that only kept you busy.",
+    steps: ["Connect the bank account.", "Transactions come in and get sorted.", "Costs land on the job they belong to.", "See which jobs were worth it."],
+    link: { label: "Open Mintro", href: "https://mintro-pi.vercel.app" },
+  },
+  {
+    slug: "bean", name: "Bean Studio", print: true, whose: "Contract",
+    line: "Discord bot and a fast Rust engine for NFT launches",
+    did: "The drop opens. The paperwork is already signed.",
+    part: "The Discord bot and the engine behind it",
+    stack: ["Rust", "TypeScript", "Discord.js", "Postgres", "Redis"],
+    before: "Click, prepare, sign, send. Too late.",
+    after: "Prepared and signed early, so the click only has to send.",
+    steps: ["Set it up in Discord, ahead of time.", "It gets prepared and signed early.", "The drop opens, and one click sends it.", "If a connection fails, the next one takes over."],
+    link: { label: "beanstudio.xyz", href: "https://beanstudio.xyz" },
+  },
+  {
+    slug: "courierx", name: "CourierX", whose: "Mine",
+    line: "One email API in front of six providers. When one goes down, the next picks it up",
+    did: "An email provider goes down. Nobody notices.",
+    part: "All of it",
+    stack: ["Go", "Ruby on Rails", "Next.js", "Postgres", "Redis"],
+    before: "One provider, and a bad day when it's having one.",
+    after: "Six providers, taking over from each other.",
+    steps: ["Your app asks for one email to be sent.", "The first provider is having a bad day.", "The next one picks it up.", "If the email itself is the problem, it stops and says so."],
+    link: { label: "See the code", href: "https://github.com/courierX-dev/courierx" },
+  },
+  {
+    slug: "wedding", name: "A wedding site", print: true, noLogo: true, whose: "Private, for a couple in Lagos",
+    line: "Invite only. Guests type a code, the wax seal breaks, and each group sees its own version of the day",
+    did: "Nice try. What's the code?",
+    part: "Design and build",
+    stack: ["Next.js", "GSAP", "Google Sheets"],
+    before: "One link in the group chat, and everybody sees everything.",
+    after: "Everyone gets the day they were invited to.",
+    steps: ["Type the code from your invite.", "The wax seal breaks.", "See the parts of the day meant for you.", "Say you're coming. It lands in the couple's guest list."],
+  },
+  {
+    slug: "nullapt", name: "nullApt", print: true, whose: "Mine, open source",
+    line: "A package manager for AI skills: signed, sandboxed, works offline",
+    did: "Would you run a stranger's code? Check its papers first.",
+    part: "All of it",
+    stack: ["Go", "WebAssembly", "Next.js", "Postgres"],
+    before: "Install it, and hope it only does what it says.",
+    after: "Signed by its author, and shut out of anything it didn't ask for.",
+    steps: ["Get a skill with one command.", "Its signature gets checked before anything runs.", "It runs in a box of its own.", "It can only touch what it declared up front."],
+    link: { label: "See the code", href: "https://github.com/nullapt/nullapt" },
+  },
+  {
+    slug: "peeksy", name: "Peeksy", print: true, whose: "Mine",
+    line: "Short links with previews you design",
+    did: "Great link. Shame about the preview.",
+    part: "All of it",
+    stack: ["TypeScript", "Cloudflare Workers", "Next.js", "Sanity"],
+    before: "A random crop and half a title.",
+    after: "The picture and the words you chose.",
+    steps: ["Paste a long link.", "Design what people see before they tap.", "Share the short one.", "It shows up looking the way you meant it to."],
+  },
+  {
+    slug: "tiximo", name: "Tiximo", print: true, noLogo: true, whose: "Mine",
+    line: "A chat bot that finds concerts and parties near you",
+    did: "“So what's happening tonight?” Finally, an answer.",
+    part: "All of it",
+    stack: ["TypeScript", "Telegram", "Discord", "Postgres", "Redis"],
+    before: "Five group chats, and still no plan.",
+    after: "One question, and somewhere to be.",
+    steps: ["Ask the way you'd ask a friend.", "It works out the place, the music and the day.", "Back comes what's on near you.", "It all happens in the chat you already use."],
+  },
+  {
+    slug: "collabo", name: "Collabo", print: true, whose: "Mine, MVP",
+    line: "Where creatives find each other and make things together",
+    did: "You've got the beat. Somebody out there has the words.",
+    part: "Product, design and build",
+    stack: ["Next.js", "Supabase", "Postgres"],
+    before: "“We should do something together.” Then nothing.",
+    after: "A room with both of you in it, and something getting made.",
+    steps: ["Show what you make.", "Find someone who makes the other half.", "Open a project room.", "Make the thing."],
+  },
+  {
+    slug: "hq", name: "HQ", print: true, noLogo: true, whose: "Mine, daily use",
+    line: "The app that runs everything else on this page",
+    did: "Thirty tabs went in. One app came out.",
+    part: "All of it, and its only user",
+    stack: ["Next.js", "Supabase", "n8n"],
+    before: "Thirty browser tabs, and one of them is playing music.",
+    after: "One app that knows what today is for.",
+    steps: ["Jobs, goals, products and posts live in one place.", "Automations do the running around.", "Only the decisions are left for a person.", "It sits on the phone like any other app."],
+  },
 ];
 
 /** cut from an imaginary newspaper; short points only */

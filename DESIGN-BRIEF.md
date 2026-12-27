@@ -30,7 +30,8 @@ How the pictures were made: `tools/cutouts/`.
 - No sea. Hands come up from the edge of the page. One hand counts; nothing holds the products.
 - Pages are torn sheets that slide over each other. Scrolling is otherwise normal: nothing expands, nothing moves sideways.
 - One exception, used once: after the fifth project the page itself scrunches into a ball and drops, and the list is underneath.
-- The other projects are a plain list that can grow for ever: one line each in data/wave.ts, with an optional old print.
+- The other projects are a list that can grow for ever: one entry each in data/wave.ts, which makes both its row and its page. Logos are stickers in the site's ink and take their own colours when pointed at (`tools/cutouts/stickers.py`). No logo yet: the sticker is cut from the project's old print.
+- Every project page has "Back to my work" on screen the whole way down. It returns to the spot the project was opened from; Escape does the same.
 - "About" is newspaper clippings in Old Standard.
 - The share image is a business card, passed between the two hands (`tools/cutouts/card.mjs`).
 - Few "I"s outside the introduction. Project headlines give the problem, then the answer.
