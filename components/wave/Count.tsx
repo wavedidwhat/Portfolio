@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { work } from "@/data/wave";
 import { createCrumple, type Crumple } from "./crumple";
 import { Hand } from "./Hand";
+import { paintSheet } from "./paint";
 import { Stage } from "./Stage";
 
 /** how much scrolling the crumple takes, in screens. Matches the 90svh in wave.css */
@@ -22,6 +23,7 @@ export function Count() {
     let raf = 0, paper: Crumple | null = null, copied = "", gone = false;
     const look = () => {
       raf = 0;
+      if (!canvas.current) return; // the page has just been left
       const vh = window.innerHeight;
       let n = -1;
       sheets.current.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * 0.5) n = i; });
@@ -36,7 +38,7 @@ export function Count() {
         const last = sheets.current.at(-1)!, hand = el.querySelector<HTMLImageElement>(".count__hand img");
         const pics = [...last.querySelectorAll("img")].map((i) => i.complete && i.naturalWidth);
         const now = [canvas.current!.clientWidth, canvas.current!.clientHeight, hand?.currentSrc, hand?.complete, ...pics].join();
-        if (copied !== now) { paper.snap(last, hand); copied = now; }
+        if (copied !== now) { paper.snap((w, h, dpr) => paintSheet(last, hand, w, h, dpr)); copied = now; }
         if (on) paper.draw(k);
       }
       el.dataset.fold = String(on);

@@ -37,7 +37,7 @@ void main(){
   o = vec4(c, 1.);
 }`;
 
-export interface Crumple { snap(sheet: HTMLElement, hand: HTMLImageElement | null): void; draw(k: number): void; free(): void }
+export interface Crumple { snap(paint: (vw: number, vh: number, dpr: number) => HTMLCanvasElement): void; draw(k: number): void; free(): void }
 
 export async function createCrumple(canvas: HTMLCanvasElement): Promise<Crumple | null> {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
@@ -86,12 +86,12 @@ export async function createCrumple(canvas: HTMLCanvasElement): Promise<Crumple 
 
   let vw = 1, vh = 1;
   return {
-    snap(sheet, hand) {
+    snap(paint) {
       vw = canvas.clientWidth; vh = canvas.clientHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = vw * dpr; canvas.height = vh * dpr;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, copyPage(sheet, hand, vw, vh, dpr));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paint(vw, vh, dpr));
     },
     draw(k) {
       // most of the way it folds, then the ball drops off the page
@@ -120,68 +120,4 @@ export async function createCrumple(canvas: HTMLCanvasElement): Promise<Crumple 
     },
     free() { gl.getExtension("WEBGL_lose_context")?.loseContext(); },
   };
-}
-
-/** Draws what is on screen: the sheet's colour, its words where they stand, its pictures, and the counting hand. */
-function copyPage(sheet: HTMLElement, hand: HTMLImageElement | null, vw: number, vh: number, dpr: number) {
-  const c = document.createElement("canvas");
-  c.width = vw * dpr; c.height = vh * dpr;
-  const x = c.getContext("2d")!;
-  x.scale(dpr, dpr);
-  const style = getComputedStyle(sheet);
-  x.fillStyle = style.backgroundColor;
-  x.fillRect(0, 0, vw, vh);
-
-  const shadow = (dx: number, dy: number) => { x.shadowColor = "#12183059"; x.shadowOffsetX = dx * dpr; x.shadowOffsetY = dy * dpr; };
-  const plain = () => { x.shadowColor = "transparent"; };
-  // devices lean, so their real size is worked back from the box they fill
-  sheet.querySelectorAll<HTMLElement>(".tablet, .phone").forEach((el) => {
-    const img = el.querySelector("img");
-    const b = el.getBoundingClientRect(), a = ((el.matches(".phone") ? 7 : 3) * Math.PI) / 180;
-    const C = Math.cos(a), Si = Math.sin(a), D = C * C - Si * Si;
-    const w = (b.width * C - b.height * Si) / D, h = (b.height * C - b.width * Si) / D;
-    const cs = getComputedStyle(el), r = parseFloat(cs.borderTopLeftRadius) || 0, pad = parseFloat(cs.paddingTop) || 0;
-    x.save();
-    x.translate(b.left + b.width / 2, b.top + b.height / 2);
-    x.rotate(a);
-    const edge = Math.max(3, Math.min(7, vw * 0.0042));
-    shadow(14, 16); x.fillStyle = "#f4f6fa";
-    x.beginPath(); x.roundRect(-w / 2 - edge, -h / 2 - edge, w + edge * 2, h + edge * 2, r + edge); x.fill(); plain();
-    x.fillStyle = "#0b0b10"; x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, r); x.fill();
-    if (img?.complete && img.naturalWidth) {
-      const iw = w - pad * 2, ih = h - pad * 2, s = Math.max(iw / img.naturalWidth, ih / img.naturalHeight);
-      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      x.beginPath(); x.roundRect(-iw / 2, -ih / 2, iw, ih, Math.max(0, r - pad)); x.clip();
-      x.drawImage(img, -iw / 2, -ih / 2, dw, dh);
-    }
-    x.restore();
-  });
-  sheet.querySelectorAll<HTMLImageElement>(".did img").forEach((img) => {
-    const b = img.getBoundingClientRect();
-    if (img.complete && img.naturalWidth) x.drawImage(img, b.left, b.top, b.width, b.height);
-  });
-
-  const walk = document.createTreeWalker(sheet.querySelector(".did")!, NodeFilter.SHOW_TEXT);
-  const range = document.createRange();
-  while (walk.nextNode()) {
-    const node = walk.currentNode as Text, s = getComputedStyle(node.parentElement!);
-    x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-    x.fillStyle = s.color;
-    for (const m of node.data.matchAll(/\S+/g)) {
-      range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
-      const b = range.getBoundingClientRect(), t = x.measureText(m[0]);
-      if (!b.width) continue;
-      const up = t.fontBoundingBoxAscent, down = t.fontBoundingBoxDescent;
-      x.save();
-      x.translate(b.left, b.top + (b.height - up - down) / 2 + up);
-      x.scale(b.width / t.width, 1);
-      x.fillText(m[0], 0, 0);
-      x.restore();
-    }
-  }
-  if (hand?.complete && hand.naturalWidth) {
-    const b = hand.getBoundingClientRect();
-    shadow(8, 10); x.drawImage(hand, b.left, b.top, b.width, b.height); plain();
-  }
-  return c;
 }

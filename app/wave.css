@@ -252,7 +252,7 @@ h1, h2, h3 {
 }
 
 /* products are cut out of the same magazine as the hands */
-.tablet, .phone, .sign { box-shadow: 0 0 0 clamp(3px, 0.42vw, 7px) var(--cloth), clamp(9px, 1.1vw, 18px) clamp(10px, 1.3vw, 21px) 0 #12183059; }
+.tablet, .phone { box-shadow: 0 0 0 clamp(3px, 0.42vw, 7px) var(--cloth), clamp(9px, 1.1vw, 18px) clamp(10px, 1.3vw, 21px) 0 #12183059; }
 .tablet, .phone { background: #0b0b10; }
 .tablet { padding: 1.6%; border-radius: clamp(0.7rem, 1.7vw, 1.7rem); }
 .tablet > * { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: clamp(0.35rem, 1vw, 1rem); }
@@ -260,9 +260,6 @@ h1, h2, h3 {
 .phone { padding: 4%; border-radius: clamp(0.8rem, 1.7vw, 1.8rem); }
 .phone img { width: 100%; border-radius: clamp(0.6rem, 1.4vw, 1.5rem); }
 .stage .phone { position: absolute; right: -4%; bottom: -13%; width: 23%; padding: 0.9%; transform: rotate(4deg); }
-.sign { display: grid; grid-template-columns: 1fr 1fr; align-items: center; aspect-ratio: 16 / 10; background: #fff; container-type: inline-size; }
-.sign img { width: 100%; padding: 9%; }
-.sign p { padding-right: 8%; color: #b30d13; font: 800 11cqw/0.98 var(--display); letter-spacing: -0.03em; text-align: left; }
 
 /* ── also did ────────────────────────────────────────────────────────── */
 .also { position: relative; z-index: 0; background: var(--cloth); }
@@ -280,6 +277,10 @@ h1, h2, h3 {
 .also__print img { max-height: 66svh; max-width: 100%; width: auto; transform: rotate(2deg); filter: drop-shadow(0.55rem 0.65rem 0 #12183040); }
 @media (prefers-reduced-motion: no-preference) { .also__print img { animation: slap 0.3s steps(3) both; } }
 @keyframes slap { from { transform: rotate(-7deg) scale(1.09); } }
+
+/* opening a project scrunches up the page you were on */
+.turn { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; filter: drop-shadow(0.9rem 1.1rem 0 #12183038); }
+.turn[data-on] { visibility: visible; }
 
 /* the last project scrunches up, and the list has been lying underneath all along */
 .fold { display: none; position: absolute; z-index: 4; inset: 0; pointer-events: none; }

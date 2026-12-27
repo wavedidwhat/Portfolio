@@ -8,6 +8,8 @@ import relayhelp from "@/public/work/relayhelp.jpg";
 import relayhelpPhone from "@/public/work/relayhelp-phone.jpg";
 import haulrr from "@/public/work/haulrr.jpg";
 import haulrrPhone from "@/public/work/haulrr-phone.jpg";
+import ise from "@/public/work/ise.jpg";
+import isePhone from "@/public/work/ise-phone.jpg";
 import honeybyte from "@/public/work/honeybyte.jpg";
 import honeybytePhone from "@/public/work/honeybyte-phone.jpg";
 import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
@@ -35,7 +37,7 @@ export interface Work {
   icon: string;
   /** the project's own colour */
   brand: string;
-  shot?: { src: StaticImageData; alt: string };
+  shot: { src: StaticImageData; alt: string };
   /** the same product at phone size */
   /** A short silent film of the product, for the work page */
   film?: { src: string; poster: string; alt: string };
@@ -64,6 +66,7 @@ export const work: Work[] = [
     phone: relayhelpPhone,
     shot: { src: relayhelp, alt: "RelayHelp home page: Reply to customers like you reply to your team" },
     link: { label: "relayhelp.dev", href: "https://relayhelp.dev" },
+    film: { src: "/work/relayhelp-film.mp4", poster: "/work/relayhelp-film.jpg", alt: "Silent simulation: a customer asks a question on a website, it arrives in the team chat, Maya claims it and replies there, and the customer gets the answer." },
     count: "one",
     story: [
       {
@@ -101,7 +104,7 @@ export const work: Work[] = [
     brand: "#1A1A1A",
     phone: haulrrPhone,
     shot: { src: haulrr, alt: "Haulrr home page: Where is it going? Snap. Yap. Send." },
-    film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: a photo and a spoken sentence fill in the form, a label prints, and the parcel is followed from Lagos to Houston. Demo data." },
+    film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: snap a photo, say what it is, who it’s for and where they are, and the label writes itself. One tap sends it, and the parcel is followed from Lagos to Houston. Demo data." },
     count: "two",
     story: [
       {
@@ -142,13 +145,16 @@ export const work: Work[] = [
     before: "Trust travels by word of mouth.",
     after: "Someone has met them, face to face.",
     name: "Ișę",
-    did: "Everyone “knows a guy”. Ișę goes and meets them first.",
-    line: "Ișę means “work” in Yoruba. Before anyone can take a job, a person checks who they are and where they work, face to face.",
+    did: "Na our guy má fò.",
+    line: "Everyone “knows a guy”. Ișę goes and meets them first. Before anyone can take a job, a person checks who they are and where they work, face to face.",
     role: "Founder, with a small team",
     status: "In build",
     stack: ["NestJS", "Drizzle", "Postgres", "BullMQ", "Next.js"],
     icon: "/icons/ise.svg",
     brand: "#EE1E25",
+    phone: isePhone,
+    shot: { src: ise, alt: "Ișę home page: Find a plumber, electrician or cleaner you can actually trust" },
+    film: { src: "/work/ise-film.mp4", poster: "/work/ise-film.jpg", alt: "Silent design preview: an electrician is checked in person line by line, then the Ișę site switches from English to Nigerian Pidgin. It ends on “Na our guy má fò.” Sample profile." },
     count: "three",
     story: [
       {
@@ -160,7 +166,7 @@ export const work: Work[] = [
       {
         title: "The idea",
         body: [
-          "Giving that trust a home online. The site reads in Nigerian Pidgin or English, and switches between the customer and worker versions.",
+          "Ișę means “work” in Yoruba. It gives that trust a home online. The site reads in Nigerian Pidgin or English, and switches between the customer and worker versions.",
         ],
       },
       {
@@ -188,6 +194,7 @@ export const work: Work[] = [
       label: "Get it for VS Code",
       href: "https://marketplace.visualstudio.com/items?itemName=wavestudio.remote-dev-kit",
     },
+    film: { src: "/work/remote-dev-kit-film.mp4", poster: "/work/remote-dev-kit-film.jpg", alt: "Silent simulation: one command builds a project on a server and gives it a link, then an edit made locally shows up on that page." },
     count: "four",
     story: [
       {
@@ -224,6 +231,7 @@ export const work: Work[] = [
     phone: honeybytePhone,
     shot: { src: honeybyte, alt: "Honeybyte home page: Digital safety habits, one lesson at a time" },
     link: { label: "honeybyteapp.com", href: "https://www.honeybyteapp.com" },
+    film: { src: "/work/honeybyte-film.mp4", poster: "/work/honeybyte-film.jpg", alt: "Silent simulation: a made-up scam text arrives, the person stops to check, and its warning signs are pointed out one by one." },
     count: "five",
     story: [
       {
@@ -249,6 +257,7 @@ export const also: { name: string; print?: string; line: string; whose: string; 
   { name: "Mintro", print: "mintro", line: "Shows contractors which jobs actually make money", whose: "Contract", href: "https://mintro-pi.vercel.app" },
   { name: "Bean Studio", print: "bean", line: "Discord bot and a fast Rust engine for NFT launches", whose: "Contract", href: "https://beanstudio.xyz" },
   { name: "CourierX", line: "One email API in front of six providers. When one goes down, the next picks it up", whose: "Mine" },
+  { name: "A wedding site", print: "wedding", line: "Invite only. Guests type a code, the wax seal breaks, and each group sees its own version of the day", whose: "Private, for a couple in Lagos" },
   { name: "nullApt", print: "nullapt", line: "A package manager for AI skills: signed, sandboxed, works offline", whose: "Mine, open source", href: "https://github.com/nullapt/nullapt" },
   { name: "Peeksy", print: "peeksy", line: "Short links with previews you design", whose: "Mine" },
   { name: "Tiximo", print: "tiximo", line: "A chat bot that finds concerts and parties near you", whose: "Mine" },
