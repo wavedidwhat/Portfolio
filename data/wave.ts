@@ -145,7 +145,7 @@ export const work: Work[] = [
     before: "Trust travels by word of mouth.",
     after: "Someone has met them, face to face.",
     name: "Ișę",
-    did: "Na our guy ma fo.",
+    did: "Na our guy má fò.",
     line: "Everyone “knows a guy”. Ișę goes and meets them first. Before anyone can take a job, a person checks who they are and where they work, face to face.",
     role: "Founder, with a small team",
     status: "In build",
@@ -154,7 +154,7 @@ export const work: Work[] = [
     brand: "#EE1E25",
     phone: isePhone,
     shot: { src: ise, alt: "Ișę home page: Find a plumber, electrician or cleaner you can actually trust" },
-    film: { src: "/work/ise-film.mp4", poster: "/work/ise-film.jpg", alt: "Silent design preview: an electrician is checked in person line by line, then the Ișę site switches from English to Nigerian Pidgin. It ends on “Na our guy ma fo.” Sample profile." },
+    film: { src: "/work/ise-film.mp4", poster: "/work/ise-film.jpg", alt: "Silent design preview: an electrician is checked in person line by line, then the Ișę site switches from English to Nigerian Pidgin. It ends on “Na our guy má fò.” Sample profile." },
     count: "three",
     story: [
       {
