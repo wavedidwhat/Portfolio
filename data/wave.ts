@@ -12,6 +12,18 @@ import ise from "@/public/work/ise.jpg";
 import isePhone from "@/public/work/ise-phone.jpg";
 import honeybyte from "@/public/work/honeybyte.jpg";
 import honeybytePhone from "@/public/work/honeybyte-phone.jpg";
+import shipper from "@/public/work/shipper.jpg";
+import shipperPhone from "@/public/work/shipper-phone.jpg";
+import mintro from "@/public/work/mintro.jpg";
+import mintroPhone from "@/public/work/mintro-phone.jpg";
+import bean from "@/public/work/bean.jpg";
+import beanPhone from "@/public/work/bean-phone.jpg";
+import nullapt from "@/public/work/nullapt.jpg";
+import nullaptPhone from "@/public/work/nullapt-phone.jpg";
+import peeksy from "@/public/work/peeksy.jpg";
+import peeksyPhone from "@/public/work/peeksy-phone.jpg";
+import collabo from "@/public/work/collabo.jpg";
+import collaboPhone from "@/public/work/collabo-phone.jpg";
 import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
 
 export const wave = {
@@ -270,6 +282,12 @@ export interface Side {
   /** how using it goes, in order */
   steps: string[];
   link?: { label: string; href: string };
+  /** the product on its devices. Without these the page falls back to the print */
+  brand?: string;
+  shot?: Work["shot"];
+  phone?: Work["phone"];
+  /** said under the screens, e.g. when the data in them is made up */
+  note?: string;
 }
 
 export const also: Side[] = [
@@ -283,6 +301,8 @@ export const also: Side[] = [
     after: "Type the name you own, and your app opens.",
     steps: ["A customer adds the web address they own.", "Shipper checks it's really theirs.", "Somebody types that address.", "The right app answers."],
     link: { label: "shipper.now", href: "https://shipper.now" },
+    brand: "#0E1512", phone: shipperPhone,
+    shot: { src: shipper, alt: "Shipper home page: build a full company by chatting with AI" },
   },
   {
     slug: "giga", name: "GIGA", print: true, noLogo: true, whose: "Contract",
@@ -299,11 +319,14 @@ export const also: Side[] = [
     line: "Shows contractors which jobs actually make money",
     did: "Busy isn't the same as making money.",
     part: "Backend, and the AI that sorts the transactions",
-    stack: ["Supabase", "Postgres", "Deno", "Plaid"],
+    stack: ["Supabase", "Postgres", "Deno", "Plaid", "QuickBooks"],
     before: "A pile of receipts and a feeling that it went well.",
     after: "The jobs that paid, and the ones that only kept you busy.",
-    steps: ["Connect the bank account.", "Transactions come in and get sorted.", "Costs land on the job they belong to.", "See which jobs were worth it."],
+    steps: ["Connect the bank account, and QuickBooks.", "Transactions come in and get sorted.", "Costs land on the job they belong to.", "See which jobs were worth it."],
     link: { label: "Open Mintro", href: "https://mintro-pi.vercel.app" },
+    brand: "#0F4C3A", phone: mintroPhone,
+    shot: { src: mintro, alt: "Mintro sign-in page" },
+    note: "The sign-in page. What's behind it is people's money, so it stays there.",
   },
   {
     slug: "bean", name: "Bean Studio", print: true, whose: "Contract",
@@ -315,9 +338,11 @@ export const also: Side[] = [
     after: "Prepared and signed early, so the click only has to send.",
     steps: ["Set it up in Discord, ahead of time.", "It gets prepared and signed early.", "The drop opens, and one click sends it.", "If a connection fails, the next one takes over."],
     link: { label: "beanstudio.xyz", href: "https://beanstudio.xyz" },
+    brand: "#FFE27A", phone: beanPhone,
+    shot: { src: bean, alt: "Bean Studio home page: Mildly organized. Wildly talented." },
   },
   {
-    slug: "courierx", name: "CourierX", whose: "Mine",
+    slug: "courierx", name: "CourierX", whose: "Mine, new design on the way",
     line: "One email API in front of six providers. When one goes down, the next picks it up",
     did: "An email provider goes down. Nobody notices.",
     part: "All of it",
@@ -326,16 +351,6 @@ export const also: Side[] = [
     after: "Six providers, taking over from each other.",
     steps: ["Your app asks for one email to be sent.", "The first provider is having a bad day.", "The next one picks it up.", "If the email itself is the problem, it stops and says so."],
     link: { label: "See the code", href: "https://github.com/courierX-dev/courierx" },
-  },
-  {
-    slug: "wedding", name: "A wedding site", print: true, noLogo: true, whose: "Private, for a couple in Lagos",
-    line: "Invite only. Guests type a code, the wax seal breaks, and each group sees its own version of the day",
-    did: "Nice try. What's the code?",
-    part: "Design and build",
-    stack: ["Next.js", "GSAP", "Google Sheets"],
-    before: "One link in the group chat, and everybody sees everything.",
-    after: "Everyone gets the day they were invited to.",
-    steps: ["Type the code from your invite.", "The wax seal breaks.", "See the parts of the day meant for you.", "Say you're coming. It lands in the couple's guest list."],
   },
   {
     slug: "nullapt", name: "nullApt", print: true, whose: "Mine, open source",
@@ -347,19 +362,26 @@ export const also: Side[] = [
     after: "Signed by its author, and shut out of anything it didn't ask for.",
     steps: ["Get a skill with one command.", "Its signature gets checked before anything runs.", "It runs in a box of its own.", "It can only touch what it declared up front."],
     link: { label: "See the code", href: "https://github.com/nullapt/nullapt" },
+    brand: "#16A34A", phone: nullaptPhone,
+    shot: { src: nullapt, alt: "nullApt home page: the secure package manager for MCP skills, with a list of skills" },
+    note: "The skills listed here are examples.",
   },
   {
     slug: "peeksy", name: "Peeksy", print: true, whose: "Mine",
-    line: "Short links with previews you design",
+    line: "Short links with previews you design, or let AI draft for you",
     did: "Great link. Shame about the preview.",
     part: "All of it",
     stack: ["TypeScript", "Cloudflare Workers", "Next.js", "Sanity"],
     before: "A random crop and half a title.",
     after: "The picture and the words you chose.",
     steps: ["Paste a long link.", "Design what people see before they tap.", "Share the short one.", "It shows up looking the way you meant it to."],
+    link: { label: "peeksy.space", href: "https://peeksy.space" },
+    brand: "#A954F7", phone: peeksyPhone,
+    shot: { src: peeksy, alt: "Peeksy's studio for designing link previews" },
+    note: "The links and numbers here are made up.",
   },
   {
-    slug: "tiximo", name: "Tiximo", print: true, noLogo: true, whose: "Mine",
+    slug: "tiximo", name: "Tiximo", print: true, noLogo: true, whose: "Mine, in the works",
     line: "A chat bot that finds concerts and parties near you",
     did: "“So what's happening tonight?” Finally, an answer.",
     part: "All of it",
@@ -370,23 +392,17 @@ export const also: Side[] = [
   },
   {
     slug: "collabo", name: "Collabo", print: true, whose: "Mine, MVP",
-    line: "Where creatives find each other and make things together",
-    did: "You've got the beat. Somebody out there has the words.",
+    line: "Buy together: split the delivery fee, the bulk deal or the subscription",
+    did: "Split anything. Save everything.",
     part: "Product, design and build",
-    stack: ["Next.js", "Supabase", "Postgres"],
-    before: "“We should do something together.” Then nothing.",
-    after: "A room with both of you in it, and something getting made.",
-    steps: ["Show what you make.", "Find someone who makes the other half.", "Open a project room.", "Make the thing."],
-  },
-  {
-    slug: "hq", name: "HQ", print: true, noLogo: true, whose: "Mine, daily use",
-    line: "The app that runs everything else on this page",
-    did: "Thirty tabs went in. One app came out.",
-    part: "All of it, and its only user",
-    stack: ["Next.js", "Supabase", "n8n"],
-    before: "Thirty browser tabs, and one of them is playing music.",
-    after: "One app that knows what today is for.",
-    steps: ["Jobs, goals, products and posts live in one place.", "Automations do the running around.", "Only the decisions are left for a person.", "It sits on the phone like any other app."],
+    stack: ["React Native", "Expo", "Next.js", "TypeScript"],
+    before: "A full cart. Then the delivery fee shows up.",
+    after: "Split it with people nearby, and everybody pays less.",
+    steps: ["Find something other people want too.", "Join a collab, or start one.", "Everybody puts in their share.", "Same thing, smaller bill."],
+    link: { label: "See Collabo", href: "https://collabo-rust.vercel.app" },
+    brand: "#8B1CF6", phone: collaboPhone,
+    shot: { src: collabo, alt: "Collabo home page: Ship together, save individually" },
+    note: "The people and prices here are made up.",
   },
 ];
 

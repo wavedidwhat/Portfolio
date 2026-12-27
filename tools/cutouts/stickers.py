@@ -13,7 +13,7 @@ OUT = Path(__file__).parents[2] / "public/wave"
 INK, PAPER = np.array([18, 24, 48.0]), np.array([244, 246, 250.0])
 S, EDGE = 480, 20
 # where to cut each print: centre x, centre y, half the width, as fractions of its width
-CUTS = {"giga": (0.80, 0.47, 0.17), "wedding": (0.36, 0.52, 0.27), "tiximo": (0.47, 0.30, 0.30), "hq": (0.50, 0.20, 0.27)}
+CUTS = {"giga": (0.80, 0.47, 0.17), "tiximo": (0.47, 0.30, 0.30)}
 
 
 def cut(rgb, a, name):

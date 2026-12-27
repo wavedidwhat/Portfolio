@@ -469,6 +469,9 @@ h1, h2, h3 {
 .case__head--side .pasted .pasted__logo { width: min(22rem, 100%); }
 .case__head--side .pasted[data-print="true"] .pasted__logo { width: 10.5rem; }
 .rail--sticker .rail__line img { border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0.2rem 0.25rem 0 #12183040); }
+.case__head--side[data-plain="true"] { display: block; min-height: 0; padding-block: clamp(8rem, 20vh, 11rem) clamp(3rem, 8vh, 5rem); }
+.case__note { padding: 1.1rem var(--pad) 0; font-size: 1rem; opacity: 0.75; }
+
 .steps { background: var(--ink); color: var(--cloth); padding: clamp(4rem, 12vh, 8rem) var(--pad); }
 .steps h2 { font-size: clamp(1.9rem, 3.4vw, 3.4rem); margin-bottom: 2.5rem; }
 .steps ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: s; }

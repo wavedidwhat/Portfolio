@@ -3,21 +3,29 @@ import { also, type Side } from "@/data/wave";
 import { Pasted } from "./Also";
 import { Nav } from "./Nav";
 import { Rail } from "./Rail";
+import { Stage } from "./Stage";
 
-/** A page for a project from the list. No screenshots: its old print, its logo, and how using it goes. */
+/** A page for a project from the list: the product on its devices, like the main five. One with nothing to show yet gets its old print. */
 export function SideCase({ side: a }: { side: Side }) {
   const next = also[(also.indexOf(a) + 1) % also.length];
+  const { shot, brand } = a;
   return (
     <>
       <Nav back={`/#also-${a.slug}`} />
       <main className="case">
-        <header className="case__head case__head--side">
+        <header className="case__head case__head--side" data-plain={!!shot}>
           <div>
             <p className="did__name">{a.name}</p>
             <h1>{a.did}</h1>
           </div>
-          <Pasted side={a} />
+          {!shot && <Pasted side={a} />}
         </header>
+        {shot && brand && (
+          <>
+            <Stage work={{ name: a.name, shot, brand, phone: a.phone }} wide />
+            {a.note && <p className="case__note">{a.note}</p>}
+          </>
+        )}
         <section className="spec">
           <p className="spec__say"><strong>{a.name}.</strong> {a.line}.</p>
           <div>
