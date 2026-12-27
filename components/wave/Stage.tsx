@@ -4,17 +4,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import type { Work } from "@/data/wave";
 
-/** The product as a cutout: the real screen where there is one, a paper sign where there isn't yet. */
+/** The product as a cutout, showing its real screen. */
 function Device({ work }: { work: Work }) {
-  if (!work.shot) {
-    return (
-      <div className="sign">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={work.icon} alt={`${work.name} logo`} />
-        <p>Ișę means work.</p>
-      </div>
-    );
-  }
   return (
     <div className="tablet">
       <Image src={work.shot.src} alt={work.shot.alt} placeholder="blur" sizes="(max-width:760px) 92vw, 60vw" />

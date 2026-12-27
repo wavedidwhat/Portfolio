@@ -3,6 +3,7 @@ import { Anybody, Old_Standard_TT, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Retry } from "@/components/wave/Retry";
+import { Turn } from "@/components/wave/Turn";
 import { DESCRIPTION, SITE_URL, TITLE, personJsonLd } from "@/lib/seo";
 import "./wave.css";
 
@@ -66,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} ${print.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} ${print.variable}`}>
       <body suppressHydrationWarning>
         {children}
         {/* structured data: lets search engines render an entity, not just a page */}
@@ -75,6 +76,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
         <Retry />
+        <Turn />
         <Analytics />
         <SpeedInsights />
       </body>
