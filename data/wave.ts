@@ -22,8 +22,6 @@ import nullapt from "@/public/work/nullapt.jpg";
 import nullaptPhone from "@/public/work/nullapt-phone.jpg";
 import peeksy from "@/public/work/peeksy.jpg";
 import peeksyPhone from "@/public/work/peeksy-phone.jpg";
-import collabo from "@/public/work/collabo.jpg";
-import collaboPhone from "@/public/work/collabo-phone.jpg";
 import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
 
 export const wave = {
@@ -391,18 +389,14 @@ export const also: Side[] = [
     steps: ["Ask the way you'd ask a friend.", "It works out the place, the music and the day.", "Back comes what's on near you.", "It all happens in the chat you already use."],
   },
   {
-    slug: "collabo", name: "Collabo", print: true, whose: "Mine, MVP",
-    line: "Buy together: split the delivery fee, the bulk deal or the subscription",
+    slug: "collabo", name: "Collabo", print: true, whose: "Mine, new design on the way",
+    line: "Buy together: split the cart, the delivery fee or the subscription",
     did: "Split anything. Save everything.",
     part: "Product, design and build",
     stack: ["React Native", "Expo", "Next.js", "TypeScript"],
     before: "A full cart. Then the delivery fee shows up.",
     after: "Split it with people nearby, and everybody pays less.",
-    steps: ["Find something other people want too.", "Join a collab, or start one.", "Everybody puts in their share.", "Same thing, smaller bill."],
-    link: { label: "See Collabo", href: "https://collabo-rust.vercel.app" },
-    brand: "#8B1CF6", phone: collaboPhone,
-    shot: { src: collabo, alt: "Collabo home page: Ship together, save individually" },
-    note: "The people and prices here are made up.",
+    steps: ["Start a Collabo for the thing you all want.", "Invite people and set the rules.", "Everybody pays their share.", "The money is held until the deal goes through."],
   },
 ];
 
