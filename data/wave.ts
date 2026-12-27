@@ -104,7 +104,7 @@ export const work: Work[] = [
     brand: "#1A1A1A",
     phone: haulrrPhone,
     shot: { src: haulrr, alt: "Haulrr home page: Where is it going? Snap. Yap. Send." },
-    film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: a photo and a spoken sentence fill in the form, a label prints, and the parcel is followed from Lagos to Houston. Demo data." },
+    film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: snap a photo, say what it is, who it’s for and where they are, and the label writes itself. One tap sends it, and the parcel is followed from Lagos to Houston. Demo data." },
     count: "two",
     story: [
       {
@@ -145,8 +145,8 @@ export const work: Work[] = [
     before: "Trust travels by word of mouth.",
     after: "Someone has met them, face to face.",
     name: "Ișę",
-    did: "Everyone “knows a guy”. Ișę goes and meets them first.",
-    line: "Ișę means “work” in Yoruba. Before anyone can take a job, a person checks who they are and where they work, face to face.",
+    did: "Na our guy ma fo.",
+    line: "Everyone “knows a guy”. Ișę goes and meets them first. Before anyone can take a job, a person checks who they are and where they work, face to face.",
     role: "Founder, with a small team",
     status: "In build",
     stack: ["NestJS", "Drizzle", "Postgres", "BullMQ", "Next.js"],
@@ -154,7 +154,7 @@ export const work: Work[] = [
     brand: "#EE1E25",
     phone: isePhone,
     shot: { src: ise, alt: "Ișę home page: Find a plumber, electrician or cleaner you can actually trust" },
-    film: { src: "/work/ise-film.mp4", poster: "/work/ise-film.jpg", alt: "Silent design preview: an electrician is checked in person line by line, then the Ișę site switches from English to Nigerian Pidgin. Sample profile." },
+    film: { src: "/work/ise-film.mp4", poster: "/work/ise-film.jpg", alt: "Silent design preview: an electrician is checked in person line by line, then the Ișę site switches from English to Nigerian Pidgin. It ends on “Na our guy ma fo.” Sample profile." },
     count: "three",
     story: [
       {
@@ -166,7 +166,7 @@ export const work: Work[] = [
       {
         title: "The idea",
         body: [
-          "Giving that trust a home online. The site reads in Nigerian Pidgin or English, and switches between the customer and worker versions.",
+          "Ișę means “work” in Yoruba. It gives that trust a home online. The site reads in Nigerian Pidgin or English, and switches between the customer and worker versions.",
         ],
       },
       {
