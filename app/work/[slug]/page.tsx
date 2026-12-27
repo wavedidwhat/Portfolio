@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Film } from "@/components/wave/Film";
 import { Hand } from "@/components/wave/Hand";
 import { Nav } from "@/components/wave/Nav";
 import { Rail } from "@/components/wave/Rail";
@@ -59,6 +60,7 @@ export default async function WorkPage({ params }: Props) {
           </div>
         </section>
         <Rail work={w} />
+        {w.film && <Film film={w.film} />}
         <div className="case__story">
           {w.story.map((s) => (
             <section key={s.title}>

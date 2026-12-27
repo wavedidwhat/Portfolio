@@ -6,6 +6,8 @@ import type { Gesture } from "@/components/wave/Hand";
 // imported, not linked, so each screen comes with a tiny blurred copy to show while it loads
 import relayhelp from "@/public/work/relayhelp.jpg";
 import relayhelpPhone from "@/public/work/relayhelp-phone.jpg";
+import haulrr from "@/public/work/haulrr.jpg";
+import haulrrPhone from "@/public/work/haulrr-phone.jpg";
 import honeybyte from "@/public/work/honeybyte.jpg";
 import honeybytePhone from "@/public/work/honeybyte-phone.jpg";
 import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
@@ -35,6 +37,8 @@ export interface Work {
   brand: string;
   shot?: { src: StaticImageData; alt: string };
   /** the same product at phone size */
+  /** A short silent film of the product, for the work page */
+  film?: { src: string; poster: string; alt: string };
   phone?: StaticImageData;
   /** before and after, one line each */
   before: string;
@@ -84,35 +88,52 @@ export const work: Work[] = [
     ],
   },
   {
-    slug: "courierx",
-    before: "One provider fails and your sign-in codes stop.",
-    after: "The next provider picks it up.",
-    name: "CourierX",
-    did: "One email provider goes down. Five more are waiting.",
-    line: "One email API in front of six providers. When one fails, it tries the next, and it knows when not to.",
-    role: "Product engineer",
-    status: "Built",
-    stack: ["Go", "Ruby on Rails", "Next.js", "Postgres", "Redis"],
-    icon: "/icons/courierx.svg",
-    brand: "#1F6FEB",
+    slug: "haulrr",
+    before: "Strangers on Instagram, customs forms, chasing updates on WhatsApp.",
+    after: "A photo, a sentence, and a map that follows the parcel.",
+    name: "Haulrr",
+    did: "Movement without interruption.",
+    line: "Take a photo, say what it is, and the form fills itself in. It's for sending parcels from Lagos to the UK and US, or across Lagos the same day.",
+    role: "Product engineer, with a team",
+    status: "In build",
+    stack: ["TypeScript", "React Native", "Expo", "Vitest"],
+    icon: "/icons/haulrr.svg",
+    brand: "#1A1A1A",
+    phone: haulrrPhone,
+    shot: { src: haulrr, alt: "Haulrr home page: Where is it going? Snap. Yap. Send." },
+    link: { label: "Brand by Oshinaike Ayomide", href: "https://www.behance.net/gallery/260484875/Haulrr-Logistics-Freights" },
+    film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: a photo and a spoken sentence fill in the form, a label prints, and the parcel is followed from Lagos to Houston. Demo data." },
     count: "two",
     story: [
       {
         title: "What was wrong",
         body: [
-          "When your email provider goes down, sign-in codes and receipts stop arriving. Often the first people to notice are your users.",
+          "Sending something to family abroad can mean trusting a stranger on Instagram, filling in customs forms, and chasing updates on WhatsApp.",
         ],
       },
       {
         title: "The fix",
         body: [
-          "CourierX puts one API in front of SendGrid, Mailgun, Amazon SES, Postmark, Resend and plain SMTP, and tries them in the order you choose.",
+          "Take a photo and say what's inside and where it's going. The form gets filled in for you to check. After that you follow the parcel stop by stop, in plain words: “Over the Atlantic. Kemi gets it on Saturday.”",
+          "There are three sides to it: an app for the person sending, an app for the rider, and an admin for the team that steps in when something goes wrong.",
+        ],
+      },
+      {
+        title: "My part of it",
+        body: [
+          "The interface, the mobile apps and the backend. The business side too: the research, and the logic the product runs on. It's a team's product, not mine. Oshinaike Ayomide made the brand.",
         ],
       },
       {
         title: "The part nobody sees",
         body: [
-          "The hard bit is knowing when not to switch. A timeout, a rate limit or a broken key means try the next one. A bad address means stop, because another provider would reject it too. Errors are sorted by cause, so that's a decision and not a blind retry.",
+          "Every state a parcel can be in is written down once, with the moves allowed between them. Lost, refused and held at customs are on that list, not only delivered. Both apps share those rules, along with the ones for money and weight, and they're tested.",
+        ],
+      },
+      {
+        title: "Where it's at",
+        body: [
+          "It's still being built. The sender and rider apps run on a phone with demo data, and the admin is designed, so nobody can book a parcel yet.",
         ],
       },
     ],
@@ -228,6 +249,7 @@ export const also: { name: string; print?: string; line: string; whose: string; 
   { name: "GIGA", print: "giga", line: "Backend for shopping, rides, deliveries, hotels and payments, behind one gateway", whose: "Contract" },
   { name: "Mintro", print: "mintro", line: "Shows contractors which jobs actually make money", whose: "Contract", href: "https://mintro-pi.vercel.app" },
   { name: "Bean Studio", print: "bean", line: "Discord bot and a fast Rust engine for NFT launches", whose: "Contract", href: "https://beanstudio.xyz" },
+  { name: "CourierX", line: "One email API in front of six providers. When one goes down, the next picks it up", whose: "Mine" },
   { name: "nullApt", print: "nullapt", line: "A package manager for AI skills: signed, sandboxed, works offline", whose: "Mine, open source", href: "https://github.com/nullapt/nullapt" },
   { name: "Peeksy", print: "peeksy", line: "Short links with previews you design", whose: "Mine" },
   { name: "Tiximo", print: "tiximo", line: "A chat bot that finds concerts and parties near you", whose: "Mine" },
