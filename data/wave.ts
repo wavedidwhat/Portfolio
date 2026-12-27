@@ -92,7 +92,7 @@ export const work: Work[] = [
     before: "Strangers on Instagram, customs forms, chasing updates on WhatsApp.",
     after: "A photo, a sentence, and a map that follows the parcel.",
     name: "Haulrr",
-    did: "Parcel forms feel like homework. Snap. Yap. Send.",
+    did: "Movement without interruption.",
     line: "Take a photo, say what it is, and the form fills itself in. It's for sending parcels from Lagos to the UK and US, or across Lagos the same day.",
     role: "Product engineer, with a team",
     status: "In build",
