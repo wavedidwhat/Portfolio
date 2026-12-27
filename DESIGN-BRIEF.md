@@ -25,7 +25,7 @@ How the pictures were made: `tools/cutouts/`.
 - All copy and projects: `data/wave.ts`
 
 ## Open
-- Real product screens for CourierX and Ișę
+- Real product screens for Ișę
 
 ## Decisions, 25 December 2026 (these win over anything above)
 - No sea. Hands come up from the edge of the page. One hand counts; nothing holds the products.

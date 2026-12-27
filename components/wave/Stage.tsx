@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { useRef } from "react";
 import type { Work } from "@/data/wave";
-import { SixWays } from "./SixWays";
 
 /** The product as a cutout: the real screen where there is one, a paper sign where there isn't yet. */
 function Device({ work }: { work: Work }) {
-  if (!work.shot && work.slug !== "courierx") {
+  if (!work.shot) {
     return (
       <div className="sign">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -18,9 +17,7 @@ function Device({ work }: { work: Work }) {
   }
   return (
     <div className="tablet">
-      {work.shot
-        ? <Image src={work.shot.src} alt={work.shot.alt} placeholder="blur" sizes="(max-width:760px) 92vw, 60vw" />
-        : <SixWays />}
+      <Image src={work.shot.src} alt={work.shot.alt} placeholder="blur" sizes="(max-width:760px) 92vw, 60vw" />
     </div>
   );
 }

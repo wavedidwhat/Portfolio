@@ -12,7 +12,7 @@ export function Also() {
   const [shown, setShown] = useState(also.find((a) => a.print)?.print);
   /* eslint-disable @next/next/no-img-element */
   return (
-    <section className="also" aria-labelledby="also-title">
+    <section className="also" id="also" aria-labelledby="also-title">
       <div className="also__page">
         <div className="also__list">
           <h2 id="also-title">I ran out of fingers, but there&apos;s more.</h2>

@@ -257,27 +257,12 @@ h1, h2, h3 {
 .tablet { padding: 1.6%; border-radius: clamp(0.7rem, 1.7vw, 1.7rem); }
 .tablet > * { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: clamp(0.35rem, 1vw, 1rem); }
 .tablet img { object-fit: cover; object-position: top; }
-.tablet .six { background: #1f6feb; }
 .phone { padding: 4%; border-radius: clamp(0.8rem, 1.7vw, 1.8rem); }
 .phone img { width: 100%; border-radius: clamp(0.6rem, 1.4vw, 1.5rem); }
 .stage .phone { position: absolute; right: -4%; bottom: -13%; width: 23%; padding: 0.9%; transform: rotate(4deg); }
 .sign { display: grid; grid-template-columns: 1fr 1fr; align-items: center; aspect-ratio: 16 / 10; background: #fff; container-type: inline-size; }
 .sign img { width: 100%; padding: 9%; }
 .sign p { padding-right: 8%; color: #b30d13; font: 800 11cqw/0.98 var(--display); letter-spacing: -0.03em; text-align: left; }
-
-.six { width: 100%; height: 100%; }
-.six path { fill: none; stroke: #ffffff59; stroke-width: 4; stroke-linecap: round; }
-.six text { fill: #fff; opacity: 0.7; font: 600 26px var(--text); }
-.six rect { fill: #fff; }
-.six .six__flap { stroke: #1f6feb; stroke-width: 6; stroke-linejoin: round; }
-.six .six__x { stroke: #fff; stroke-width: 5; }
-.six [data-state="down"] text { text-decoration: line-through; }
-.six [data-state="up"] path { stroke: #fff; stroke-width: 9; }
-.six [data-state="up"] text { fill: #fff; opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .six [data-state="up"] path { stroke-dasharray: 1; animation: send 3.2s var(--ease) infinite; }
-}
-@keyframes send { 0%, 20% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
 
 /* ── also did ────────────────────────────────────────────────────────── */
 .also { position: relative; z-index: 0; background: var(--cloth); }
@@ -416,6 +401,9 @@ h1, h2, h3 {
 .rail p { max-width: 24rem; font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.3; }
 .rail p:last-child { justify-self: end; text-align: right; }
 .rail strong { display: block; font-weight: 800; }
+
+.film { padding: 0 var(--pad) clamp(4rem, 12vh, 8rem); }
+.film video { display: block; width: 100%; height: auto; border-radius: clamp(0.6rem, 1.4vw, 1.25rem); }
 
 .case__story { background: var(--ink); color: var(--cloth); padding: clamp(4rem, 12vh, 8rem) var(--pad); }
 .case__story section { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: 2.75rem 0; }
