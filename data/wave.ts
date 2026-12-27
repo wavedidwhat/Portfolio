@@ -101,7 +101,6 @@ export const work: Work[] = [
     brand: "#1A1A1A",
     phone: haulrrPhone,
     shot: { src: haulrr, alt: "Haulrr home page: Where is it going? Snap. Yap. Send." },
-    link: { label: "Brand by Oshinaike Ayomide", href: "https://www.behance.net/gallery/260484875/Haulrr-Logistics-Freights" },
     film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: a photo and a spoken sentence fill in the form, a label prints, and the parcel is followed from Lagos to Houston. Demo data." },
     count: "two",
     story: [
@@ -121,7 +120,7 @@ export const work: Work[] = [
       {
         title: "My part of it",
         body: [
-          "The interface, the mobile apps and the backend. The business side too: the research, and the logic the product runs on. It's a team's product, not mine. Oshinaike Ayomide made the brand.",
+          "The interface, the mobile apps and the backend. The business side too: the research, and the logic the product runs on. It's a team's product, not mine.",
         ],
       },
       {
