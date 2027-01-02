@@ -431,6 +431,8 @@ h1, h2, h3 {
 .spec dt { color: #565a75; }
 .spec dd { font-weight: 600; text-align: right; }
 .spec .btn { margin-top: 1.75rem; }
+.spec__cases { display: grid; gap: 0.35rem; }
+.spec__cases a { text-underline-offset: 0.2em; }
 
 .rail { --go: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2rem var(--pad) clamp(5rem, 14vh, 9rem); }
 .rail__line { grid-column: 1 / -1; position: relative; height: 6rem; }
@@ -451,6 +453,9 @@ h1, h2, h3 {
 .case__story h2 { font-size: clamp(1.6rem, 2.7vw, 2.7rem); }
 .case__story p { max-width: 40rem; font-size: 1.1875rem; }
 .case__story p + p { margin-top: 1rem; }
+.ask { padding: clamp(4rem, 12vh, 8rem) var(--pad); }
+.ask h2 { max-width: 16ch; font-size: clamp(2rem, 4.4vw, 4.5rem); }
+.ask p { margin: 1.25rem 0 1.75rem; font-size: clamp(1.125rem, 1.5vw, 1.35rem); }
 .case__next { display: block; padding: clamp(4rem, 12vh, 8rem) var(--pad); text-decoration: none; }
 .case__next span { display: block; font-weight: 600; font-size: 1.25rem; margin-bottom: 0.9rem; }
 .case__next strong {

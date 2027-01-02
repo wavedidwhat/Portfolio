@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { also, type Side } from "@/data/wave";
 import { Pasted } from "./Also";
+import { Ask } from "./Ask";
 import { Nav } from "./Nav";
 import { Rail } from "./Rail";
 import { Stage } from "./Stage";
@@ -44,6 +45,7 @@ export function SideCase({ side: a }: { side: Side }) {
           <h2>How it goes</h2>
           <ol>{a.steps.map((s) => <li key={s}><p>{s}</p></li>)}</ol>
         </section>
+        <Ask about={a.name} />
         <Link href={`/work/${next.slug}`} className="case__next">
           <span>And then?</span>
           <strong>{next.did}</strong>

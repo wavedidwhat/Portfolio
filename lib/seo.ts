@@ -9,7 +9,7 @@ export const SITE_URL = "https://www.wavedidwhat.com";
  * keyword list.
  */
 export const DESCRIPTION =
-  "I'm Wave. I bring products to life as a product engineer and technical lead in Lagos. See my work and tell me what you're building.";
+  "Got a product idea, or one that's stuck half-built? I'm Wave, a product engineer and technical lead in Lagos. Let's get it live.";
 
 export const TITLE = "Wave · Product engineer and technical lead";
 
@@ -34,6 +34,7 @@ export function personJsonLd() {
     sameAs: [
       "https://github.com/Enochthedev",
       "https://youtube.com/@wavedidwhat",
+      wave.behance,
     ],
     knowsAbout: [
       "Product engineering",

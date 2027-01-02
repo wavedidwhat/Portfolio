@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Ask } from "@/components/wave/Ask";
 import { Film } from "@/components/wave/Film";
 import { Hand } from "@/components/wave/Hand";
 import { Nav } from "@/components/wave/Nav";
@@ -58,6 +59,12 @@ export default async function WorkPage({ params }: Props) {
               <div><dt>My part</dt><dd>{w.role}</dd></div>
               <div><dt>Status</dt><dd>{w.status}</dd></div>
               <div><dt>Built with</dt><dd>{w.stack.join(", ")}</dd></div>
+              {w.cases && (
+                <div>
+                  <dt>Case study</dt>
+                  <dd className="spec__cases">{w.cases.map((c) => <a key={c.href} href={c.href}>{c.label}</a>)}</dd>
+                </div>
+              )}
             </dl>
             {w.link && <a className="btn" href={w.link.href}>{w.link.label}</a>}
           </div>
@@ -72,6 +79,7 @@ export default async function WorkPage({ params }: Props) {
             </section>
           ))}
         </div>
+        <Ask about={w.name} />
         <Link href={`/work/${next.slug}`} className="case__next">
           <span>And then?</span>
           <strong>{next.did}</strong>

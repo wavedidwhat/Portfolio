@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { wave } from "@/data/wave";
 import { Reach } from "./Reach";
 import { Title } from "./Title";
 
@@ -17,12 +18,12 @@ export function Hero() {
           I&nbsp;take ideas from &ldquo;what&nbsp;if&rdquo; to &ldquo;it&apos;s&nbsp;live&rdquo;.
         </p>
         <p>
-          AI can write the code. I&nbsp;work out what&apos;s worth building, make the hard calls,
-          and stick around when it breaks.
+          Got an idea, or something half-built and stuck? AI can write the code. It won&apos;t tell you
+          you&apos;re building the wrong thing. I&nbsp;will, and I&apos;ll still be here when it breaks.
         </p>
         <div className="row">
-          <a className="btn" href="#work">See the work</a>
-          <a className="btn btn--quiet" href="#needs">Tell me what you need</a>
+          <a className="btn" href={wave.call}>Book a 15-minute call</a>
+          <a className="btn btn--quiet" href="#work">See the work</a>
         </div>
       </div>
       <p className="hero__hint" aria-hidden="true">

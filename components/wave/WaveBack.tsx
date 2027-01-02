@@ -35,6 +35,7 @@ export function WaveBack() {
       <footer className="foot">
         <span>Open to full-time roles, contract work and collaborations</span>
         <span className="foot__links">
+          <a href={wave.behance}>Behance</a>
           <a href={wave.github}>GitHub</a>
           <a href={wave.youtube}>YouTube</a>
         </span>

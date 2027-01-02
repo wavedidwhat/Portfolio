@@ -23,6 +23,7 @@ How the pictures were made: `tools/cutouts/`.
 
 ## Editing
 - All copy and projects: `data/wave.ts`
+- How it should read: the visitor's problem first, then what changes for them. Words they'd use out loud, no technical terms outside "Built with". Only facts we can point at. Every page ends by asking for a call.
 
 ## Open
 
