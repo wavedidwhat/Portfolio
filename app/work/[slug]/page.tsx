@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Ask } from "@/components/wave/Ask";
 import { Film } from "@/components/wave/Film";
 import { Hand } from "@/components/wave/Hand";
 import { Nav } from "@/components/wave/Nav";
 import { Rail } from "@/components/wave/Rail";
 import { Stage } from "@/components/wave/Stage";
-import { work } from "@/data/wave";
+import { SideCase } from "@/components/wave/SideCase";
+import { also, work } from "@/data/wave";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => work.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => [...work, ...also].map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const w = work.find((x) => x.slug === slug);
+  const w = [...work, ...also].find((x) => x.slug === slug);
   if (!w) return {};
   return {
     title: w.name,
@@ -27,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WorkPage({ params }: Props) {
   const { slug } = await params;
+  const side = also.find((x) => x.slug === slug);
+  if (side) return <SideCase side={side} />;
   const i = work.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const w = work[i];
@@ -34,7 +38,7 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <>
-      <Nav />
+      <Nav back={`/#did-${w.slug}`} />
       <main className="case">
         <header className="case__head">
           <Hand gesture={w.count} x={0.31} zoom={0.94} small={{ x: 0.12, zoom: 1 }} />
@@ -55,6 +59,12 @@ export default async function WorkPage({ params }: Props) {
               <div><dt>My part</dt><dd>{w.role}</dd></div>
               <div><dt>Status</dt><dd>{w.status}</dd></div>
               <div><dt>Built with</dt><dd>{w.stack.join(", ")}</dd></div>
+              {w.cases && (
+                <div>
+                  <dt>Case study</dt>
+                  <dd className="spec__cases">{w.cases.map((c) => <a key={c.href} href={c.href}>{c.label}</a>)}</dd>
+                </div>
+              )}
             </dl>
             {w.link && <a className="btn" href={w.link.href}>{w.link.label}</a>}
           </div>
@@ -69,6 +79,7 @@ export default async function WorkPage({ params }: Props) {
             </section>
           ))}
         </div>
+        <Ask about={w.name} />
         <Link href={`/work/${next.slug}`} className="case__next">
           <span>And then?</span>
           <strong>{next.did}</strong>

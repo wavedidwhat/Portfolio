@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useRef } from "react";
 import type { Work } from "@/data/wave";
 
+type Shown = Pick<Work, "name" | "brand" | "shot" | "phone">;
+
 /** The product as a cutout, showing its real screen. */
-function Device({ work }: { work: Work }) {
+function Device({ work }: { work: Shown }) {
   return (
     <div className="tablet">
       <Image src={work.shot.src} alt={work.shot.alt} placeholder="blur" sizes="(max-width:760px) 92vw, 60vw" />
@@ -14,7 +16,7 @@ function Device({ work }: { work: Work }) {
 }
 
 /** The product, cut out and leaning. It turns a little toward the pointer. */
-export function Stage({ work, wide = false }: { work: Work; wide?: boolean }) {
+export function Stage({ work, wide = false }: { work: Shown; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const lean = (e: React.PointerEvent) => {
     const el = ref.current;

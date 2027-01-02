@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Work } from "@/data/wave";
 
 /** Before on the left, after on the right. The project's icon makes the trip as you scroll. */
-export function Rail({ work }: { work: Work }) {
+export function Rail({ work }: { work: Pick<Work, "icon" | "before" | "after"> }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;

@@ -2,7 +2,7 @@
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from press import *
-CROP={'shipper':(.03,.03,.97,.97),'giga':(.02,.13,.98,.98),'mintro':(.1,.07,.92,.88),'bean':(.02,.02,.98,.97),'nullapt':(.06,.09,.94,.95),'peeksy':(.02,.02,.97,.96),'tiximo':(.03,.02,.97,.97),'collabo':(.1,.1,.92,.87),'hq':(.2,.1,.82,.92),'wedding':(0,0,1,1),'launch':(.01,.02,.99,.955)}
+CROP={'shipper':(.03,.03,.97,.97),'giga':(.02,.13,.98,.98),'mintro':(.1,.07,.92,.88),'bean':(.02,.02,.98,.97),'nullapt':(.06,.09,.94,.95),'peeksy':(.02,.02,.97,.96),'tiximo':(.03,.02,.97,.97),'collabo':(.1,.1,.92,.87),'launch':(.01,.02,.99,.955)}
 def go(n):
     im=Image.open(f'{sys.argv[1]}/art-{n}.jpg').convert('RGB');w,h=im.size;c=CROP[n]
     im=im.crop((int(w*c[0]),int(h*c[1]),int(w*c[2]),int(h*c[3])));k=(1000 if n!='launch' else 1100)/im.height;im=im.resize((int(im.width*k),int(im.height*k)),3)

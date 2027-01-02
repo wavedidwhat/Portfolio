@@ -12,6 +12,16 @@ import ise from "@/public/work/ise.jpg";
 import isePhone from "@/public/work/ise-phone.jpg";
 import honeybyte from "@/public/work/honeybyte.jpg";
 import honeybytePhone from "@/public/work/honeybyte-phone.jpg";
+import shipper from "@/public/work/shipper.jpg";
+import shipperPhone from "@/public/work/shipper-phone.jpg";
+import mintro from "@/public/work/mintro.jpg";
+import mintroPhone from "@/public/work/mintro-phone.jpg";
+import bean from "@/public/work/bean.jpg";
+import beanPhone from "@/public/work/bean-phone.jpg";
+import nullapt from "@/public/work/nullapt.jpg";
+import nullaptPhone from "@/public/work/nullapt-phone.jpg";
+import peeksy from "@/public/work/peeksy.jpg";
+import peeksyPhone from "@/public/work/peeksy-phone.jpg";
 import remoteDevKit from "@/public/work/remote-dev-kit.jpg";
 
 export const wave = {
@@ -23,6 +33,7 @@ export const wave = {
   city: "Lagos",
   github: "https://github.com/Enochthedev",
   youtube: "https://youtube.com/@wavedidwhat",
+  behance: "https://www.behance.net/enochomosebi",
 };
 
 export interface Work {
@@ -38,9 +49,11 @@ export interface Work {
   /** the project's own colour */
   brand: string;
   shot: { src: StaticImageData; alt: string };
-  /** the same product at phone size */
-  /** A short silent film of the product, for the work page */
+  /** case studies about it, elsewhere */
+  cases?: { label: string; href: string }[];
+  /** a short silent film of the product, for the work page */
   film?: { src: string; poster: string; alt: string };
+  /** the same product at phone size */
   phone?: StaticImageData;
   /** before and after, one line each */
   before: string;
@@ -53,55 +66,75 @@ export interface Work {
 export const work: Work[] = [
   {
     slug: "relayhelp",
-    before: "Customers wait in a help desk nobody opens.",
-    after: "Whoever knows the answer replies from the team chat.",
+    before: "Customers wait in a tool nobody opens.",
+    after: "Whoever knows the answer replies, from the chat they already have open.",
     name: "RelayHelp",
     did: "Customer support has friction. This is the oil.",
-    line: "Customers write from your website or by email. Your team replies from the chat they already have open: Slack, Discord or Telegram. One conversation, no extra tab.",
+    line: "Customers write to you from your website. Your team answers from Slack, Discord or Telegram, where they already are all day.",
     role: "Product lead engineer",
-    status: "Pre-launch, waitlist open",
+    status: "Live",
     stack: ["TypeScript", "NestJS", "Next.js", "Prisma", "Postgres", "Redis"],
     icon: "/icons/relayhelp.svg",
     brand: "#CE203A",
     phone: relayhelpPhone,
     shot: { src: relayhelp, alt: "RelayHelp home page: Reply to customers like you reply to your team" },
-    link: { label: "relayhelp.dev", href: "https://relayhelp.dev" },
+    link: { label: "Try RelayHelp free", href: "https://relayhelp.dev" },
+    cases: [{ label: "Designing RelayHelp", href: "https://www.behance.net/gallery/260787037/Designing-RelayHelp" }],
     film: { src: "/work/relayhelp-film.mp4", poster: "/work/relayhelp-film.jpg", alt: "Silent simulation: a customer asks a question on a website, it arrives in the team chat, Maya claims it and replies there, and the customer gets the answer." },
     count: "one",
     story: [
       {
         title: "What was wrong",
         body: [
-          "Customers write on a website. The team lives in Slack, Discord or Telegram. A separate help desk is one more tab to watch, and when a ticket changes hands the customer often has to explain it all again.",
+          "Your team answers each other in seconds. Your customers wait, because their messages sit in a separate tool somebody has to remember to open.",
         ],
       },
       {
         title: "The fix",
         body: [
-          "A customer writes in the chat bubble or by email, with no account needed. Their message opens a thread in the team's chat app. Someone claims it and replies there, and the reply goes back to the customer.",
-          "Tag a teammate and RelayHelp writes a short catch-up note only the team can see. Every reply to a customer still comes from a person.",
+          "A customer writes from your website or by email. It shows up as a thread in your team's chat. Whoever knows the answer claims it and replies there, and the customer gets it like any normal message.",
+          "If someone else takes over, a short catch-up note tells them what's been said, so the customer doesn't have to start again. Only your team can see it.",
         ],
       },
       {
-        title: "The part nobody sees",
+        title: "The details that took a while",
         body: [
-          "The core doesn't depend on any one chat app. Slack, Discord and Telegram each plug in through an adapter, and RelayHelp keeps the ticket itself. Each delivery is saved alongside the change that caused it, so a failed one can be retried.",
+          "The dashboard was drawn four times.",
+          "The brand's red on cream looks great on a headline and is hard work in a paragraph. So the product got its own darker set of colours that tired eyes can read.",
+          "Inside the customer's chat you see your own name and your own colour. RelayHelp is one small line at the bottom.",
+        ],
+      },
+      {
+        title: "When something fails",
+        body: [
+          "Chat apps go down sometimes. RelayHelp keeps its own copy of the conversation, so a reply that didn't go through can be sent again.",
+        ],
+      },
+      {
+        title: "Where it's at",
+        body: [
+          "It's live, and there's a free plan to try it with.",
         ],
       },
     ],
   },
   {
     slug: "haulrr",
-    before: "Strangers on Instagram, customs forms, chasing updates on WhatsApp.",
-    after: "A photo, a sentence, and a map that follows the parcel.",
+    before: "A stranger on Instagram, a customs form, and a week of “any update?”",
+    after: "One photo, one price, and you always know where it is.",
     name: "Haulrr",
     did: "Movement without interruption.",
-    line: "Take a photo, say what it is, and the form fills itself in. It's for sending parcels from Lagos to the UK and US, or across Lagos the same day.",
+    line: "Send a parcel from Lagos to the UK or the US, or across town the same day. Take a photo, say what it is, see one price, and a rider comes to your door.",
     role: "Product engineer, with a team",
-    status: "In build",
+    status: "In build, waitlist open",
     stack: ["TypeScript", "React Native", "Expo", "Vitest"],
     icon: "/icons/haulrr.svg",
     brand: "#1A1A1A",
+    link: { label: "Join the Haulrr waitlist", href: "https://haulrr.app" },
+    cases: [
+      { label: "One parcel, three apps", href: "https://www.behance.net/gallery/260556875/Haulrr-One-parcel-three-apps-UIUX-Case-Study" },
+      { label: "A lot to say, little time", href: "https://www.behance.net/gallery/260715649/Haulrr-A-lot-to-say-little-time-UIUX-Case-Study" },
+    ],
     phone: haulrrPhone,
     shot: { src: haulrr, alt: "Haulrr home page: Where is it going? Snap. Yap. Send." },
     film: { src: "/work/haulrr-film.mp4", poster: "/work/haulrr-film.jpg", alt: "Silent film: snap a photo, say what it is, who it’s for and where they are, and the label writes itself. One tap sends it, and the parcel is followed from Lagos to Houston. Demo data." },
@@ -110,45 +143,52 @@ export const work: Work[] = [
       {
         title: "What was wrong",
         body: [
-          "Sending something to family abroad can mean trusting a stranger on Instagram, filling in customs forms, and chasing updates on WhatsApp.",
+          "You want to send something to family abroad. So you trust a stranger on Instagram, fill in customs forms, and spend the week asking for updates on WhatsApp.",
         ],
       },
       {
         title: "The fix",
         body: [
-          "Take a photo and say what's inside and where it's going. The form gets filled in for you to check. After that you follow the parcel stop by stop, in plain words: “Over the Atlantic. Kemi gets it on Saturday.”",
-          "There are three sides to it: an app for the person sending, an app for the rider, and an admin for the team that steps in when something goes wrong.",
+          "Take a photo and say what it is and who it's for. The form fills itself in, and you check it. You see one price before a rider comes, with the flight, the customs duty and delivery to the door already in it.",
+          "Then you follow it in plain words: “Over the Atlantic. Kemi gets it on Saturday.”",
+        ],
+      },
+      {
+        title: "One parcel, three apps",
+        body: [
+          "The person sending, the rider and the office each get their own. The rider's has one turn, one street and one big button, because it's read on a moving bike, with gloves on, in the sun.",
+          "The office opens on whatever needs a person: what happened, how long someone has waited, and what to do next.",
+        ],
+      },
+      {
+        title: "The bad days got designed too",
+        body: [
+          "Payment failed. Nobody's home. Customs has a question. The network has gone. Each of those has its own screen that says what happened and what you can do about it.",
         ],
       },
       {
         title: "My part of it",
         body: [
-          "The interface, the mobile apps and the backend. The business side too: the research, and the logic the product runs on. It's a team's product, not mine.",
-        ],
-      },
-      {
-        title: "The part nobody sees",
-        body: [
-          "Every state a parcel can be in is written down once, with the moves allowed between them. Lost, refused and held at customs are on that list, not only delivered. Both apps share those rules, along with the ones for money and weight, and they're tested.",
+          "The interface, the mobile apps and the backend, plus the research and the business logic underneath. It's a team's product, not mine alone.",
         ],
       },
       {
         title: "Where it's at",
         body: [
-          "It's still being built. The sender and rider apps run on a phone with demo data, and the admin is designed, so nobody can book a parcel yet.",
+          "It's still being built, so you can't book a parcel yet. The waitlist is open.",
         ],
       },
     ],
   },
   {
     slug: "ise",
-    before: "Trust travels by word of mouth.",
-    after: "Someone has met them, face to face.",
+    before: "“I know a guy.” And then you hope.",
+    after: "Somebody has met them, face to face.",
     name: "Ișę",
     did: "Na our guy má fò.",
-    line: "Everyone “knows a guy”. Ișę goes and meets them first. Before anyone can take a job, a person checks who they are and where they work, face to face.",
+    line: "Everyone “knows a guy”. Ișę goes and meets them first. It's for finding a plumber, an electrician or a cleaner in Lagos and Ibadan you can let into your home.",
     role: "Founder, with a small team",
-    status: "In build",
+    status: "Still being built",
     stack: ["NestJS", "Drizzle", "Postgres", "BullMQ", "Next.js"],
     icon: "/icons/ise.svg",
     brand: "#EE1E25",
@@ -160,30 +200,32 @@ export const work: Work[] = [
       {
         title: "What's wrong",
         body: [
-          "In Lagos and Ibadan, people usually find a plumber, an electrician or a cleaner through someone they know. A good worker can spend years earning trust, but that reputation is hard to take to new customers.",
+          "Your tap is leaking, so you ask around. Somebody's cousin knows a plumber. You let them in and hope.",
+          "It's no better for the plumber. A good one can spend years earning trust on one street, and start from nothing on the next.",
         ],
       },
       {
         title: "The idea",
         body: [
-          "Ișę means “work” in Yoruba. It gives that trust a home online. The site reads in Nigerian Pidgin or English, and switches between the customer and worker versions.",
+          "Ișę means “work” in Yoruba. A person meets each worker, checks who they are and sees where they work. Only then can they take a job.",
+          "You can read the site in English or Nigerian Pidgin.",
         ],
       },
       {
         title: "Where it's at",
         body: [
-          "There's an API for accounts, location and notifications, a web app in progress and a marketing site. Jobs and secure payments are planned, but not built yet.",
+          "The website is built, and the app behind it is in progress. Booking a job and paying safely come next, and they aren't built yet.",
         ],
       },
     ],
   },
   {
     slug: "remote-dev-kit",
-    before: "An afternoon of Docker, DNS and certificates.",
-    after: "One command and a link.",
+    before: "An afternoon of setup before anyone sees it.",
+    after: "One command, and a link you can send.",
     name: "Remote Dev Kit",
     did: "“It works on my laptop.” Great. Now send the link.",
-    line: "A VS Code extension and command-line tool for running projects on your own server. Connect once. After that, one command puts it online.",
+    line: "For developers who want to show their work, not set up servers. One command puts a project on your own server and hands you a link.",
     role: "Product engineer",
     status: "On the VS Code Marketplace",
     stack: ["TypeScript", "VS Code API", "Docker", "Traefik"],
@@ -199,19 +241,21 @@ export const work: Work[] = [
     story: [
       {
         title: "What was wrong",
-        body: ["Putting a side project online meant an afternoon of Docker, DNS and certificates before anyone could click a link."],
+        body: [
+          "You've built something and you want one person to see it. First, though, there's a server to set up, an address to point at it and a certificate to sort out. There goes the afternoon.",
+        ],
       },
       {
         title: "The fix",
         body: [
-          "Point it at any project with a Dockerfile. It builds the image on your server and serves it at its own address with a real certificate. Nothing is built locally, and your source stays on your machine.",
-          "Watch mode sends each edit to the running container, so the dev server reloads as you type.",
+          "Connect your server once. After that, one command builds the project there and gives you a link that works for anyone.",
+          "Keep editing on your laptop, and the page behind the link keeps up with you.",
         ],
       },
       {
-        title: "The part nobody sees",
+        title: "The careful part",
         body: [
-          "One config file per project drives both the extension and the command line. Stop keeps your database. Destroy wipes it, and tells you so before it does.",
+          "Stopping a project keeps its data. Destroying one wipes it, and you get told that before it happens.",
         ],
       },
     ],
@@ -222,7 +266,7 @@ export const work: Work[] = [
     after: "A short lesson, and a pause before the tap.",
     name: "Honeybyte",
     did: "Scammers practise. Now you can too.",
-    line: "Short lessons and games about staying safe online. It's someone else's product with a bigger team, and the course backend is my patch.",
+    line: "Short lessons and games that teach people to spot a scam before they tap it.",
     role: "Backend engineer, part of a larger team",
     status: "On iPhone and Android",
     stack: ["Python", "Django", "Postgres", "Celery", "Redis"],
@@ -237,39 +281,164 @@ export const work: Work[] = [
       {
         title: "What it is",
         body: [
-          "Honeybyte helps people recognise suspicious messages, protect their accounts and pause before they trust a link, one short lesson at a time.",
+          "“Your parcel is held. Tap here to pay.” Honeybyte teaches people to spot messages like that and stop before they tap, one short lesson at a time.",
         ],
       },
       {
         title: "My part of it",
         body: [
-          "The Django services behind the courses, along with production setup. Not the owner, not the lead: one engineer on the team. It's on this list because working well inside someone else's codebase is a skill too.",
+          "The system behind the courses, and keeping it running. It's somebody else's product with a bigger team, and I'm one engineer on it. Joining a codebase that already has its own habits is a skill too.",
         ],
       },
     ],
   },
 ];
 
-/** also did: one line each, honest about whose it was. `print` is optional: an old print that puns on the name */
-export const also: { name: string; print?: string; line: string; whose: string; href?: string }[] = [
-  { name: "Shipper", print: "shipper", line: "The layer that puts customers' apps on their own web addresses", whose: "Contract, larger team", href: "https://shipper.now" },
-  { name: "GIGA", print: "giga", line: "Backend for shopping, rides, deliveries, hotels and payments, behind one gateway", whose: "Contract" },
-  { name: "Mintro", print: "mintro", line: "Shows contractors which jobs actually make money", whose: "Contract", href: "https://mintro-pi.vercel.app" },
-  { name: "Bean Studio", print: "bean", line: "Discord bot and a fast Rust engine for NFT launches", whose: "Contract", href: "https://beanstudio.xyz" },
-  { name: "CourierX", line: "One email API in front of six providers. When one goes down, the next picks it up", whose: "Mine" },
-  { name: "A wedding site", print: "wedding", line: "Invite only. Guests type a code, the wax seal breaks, and each group sees its own version of the day", whose: "Private, for a couple in Lagos" },
-  { name: "nullApt", print: "nullapt", line: "A package manager for AI skills: signed, sandboxed, works offline", whose: "Mine, open source", href: "https://github.com/nullapt/nullapt" },
-  { name: "Peeksy", print: "peeksy", line: "Short links with previews you design", whose: "Mine" },
-  { name: "Tiximo", print: "tiximo", line: "A chat bot that finds concerts and parties near you", whose: "Mine" },
-  { name: "Collabo", print: "collabo", line: "Where creatives find each other and make things together", whose: "Mine, MVP" },
-  { name: "HQ", print: "hq", line: "The app that runs everything else on this page", whose: "Mine, daily use" },
+/** Everything that didn't fit on one hand. Each has a row in the list and a page of its own at /work/<slug>. */
+export interface Side {
+  /** also names its pictures: logo-<slug>.webp, and print-<slug>.webp if it has an old print */
+  slug: string;
+  name: string;
+  print?: boolean;
+  /** no logo yet, so its sticker is cut from the print. Add the logo with tools/cutouts/stickers.py and drop this */
+  noLogo?: boolean;
+  /** the row in the list, and the first thing the page says */
+  line: string;
+  whose: string;
+  /** the page's headline */
+  did: string;
+  part: string;
+  stack: string[];
+  before: string;
+  after: string;
+  /** how using it goes, in order */
+  steps: string[];
+  link?: { label: string; href: string };
+  /** the product on its devices. Without these the page falls back to the print */
+  brand?: string;
+  shot?: Work["shot"];
+  phone?: Work["phone"];
+  /** said under the screens, e.g. when the data in them is made up */
+  note?: string;
+}
+
+export const also: Side[] = [
+  {
+    slug: "shipper", name: "Shipper", print: true, whose: "Contract, larger team",
+    line: "Lets people put the app they made on a web address they own",
+    did: "Your app deserves its own front door.",
+    part: "Custom web addresses, from checking who owns one to sending visitors to the right app",
+    stack: ["TypeScript", "Cloudflare Workers", "Next.js", "Prisma"],
+    before: "The app is yours. The address says it's somebody else's.",
+    after: "Type the name you own, and your app opens.",
+    steps: ["A customer adds the web address they own.", "Shipper checks it's really theirs.", "Somebody types that address.", "The right app answers."],
+    link: { label: "shipper.now", href: "https://shipper.now" },
+    brand: "#0E1512", phone: shipperPhone,
+    shot: { src: shipper, alt: "Shipper home page: build a full company by chatting with AI" },
+  },
+  {
+    slug: "giga", name: "GIGA", print: true, noLogo: true, whose: "Contract",
+    line: "The system behind an app for shopping, rides, deliveries, hotels and payments",
+    did: "Shopping, rides and hotel rooms. One system keeps up.",
+    part: "Everything behind the screens. The app people see was built by someone else",
+    stack: ["TypeScript", "Express", "Postgres", "Redis", "BullMQ"],
+    before: "One big system, with everything leaning on everything.",
+    after: "Smaller pieces, moved one at a time while people kept using the app.",
+    steps: ["The app asks for a ride, a room or a refund.", "It always knocks on the same door.", "Whoever handles that kind of thing answers.", "If one of them is down, the others carry on."],
+  },
+  {
+    slug: "mintro", name: "Mintro", print: true, whose: "Contract",
+    line: "Shows contractors which jobs actually make money",
+    did: "Busy isn't the same as making money.",
+    part: "Everything behind the screen, including how each payment gets sorted",
+    stack: ["Supabase", "Postgres", "Deno", "Plaid", "QuickBooks"],
+    before: "A pile of receipts and a feeling that it went well.",
+    after: "The jobs that paid, and the ones that only kept you busy.",
+    steps: ["Connect the bank account, and QuickBooks.", "Transactions come in and get sorted.", "Costs land on the job they belong to.", "See which jobs were worth it."],
+    link: { label: "Open Mintro", href: "https://mintro-pi.vercel.app" },
+    brand: "#0F4C3A", phone: mintroPhone,
+    shot: { src: mintro, alt: "Mintro sign-in page" },
+    note: "The sign-in page. What's behind it is people's money, so it stays there.",
+  },
+  {
+    slug: "bean", name: "Bean Studio", print: true, whose: "Contract",
+    line: "Gets an NFT purchase ready in Discord before the launch opens",
+    did: "The drop opens. The paperwork is already signed.",
+    part: "The Discord bot and the engine behind it",
+    stack: ["Rust", "TypeScript", "Discord.js", "Postgres", "Redis"],
+    before: "Click, prepare, sign, send. Too late.",
+    after: "Prepared and signed early, so the click only has to send.",
+    steps: ["Set it up in Discord, ahead of time.", "It gets prepared and signed early.", "The drop opens, and one click sends it.", "If a connection fails, the next one takes over."],
+    link: { label: "beanstudio.xyz", href: "https://beanstudio.xyz" },
+    brand: "#FFE27A", phone: beanPhone,
+    shot: { src: bean, alt: "Bean Studio home page: Mildly organized. Wildly talented." },
+  },
+  {
+    slug: "courierx", name: "CourierX", whose: "Mine, new design on the way",
+    line: "Keeps an app's emails going out when the company sending them goes down",
+    did: "An email provider goes down. Nobody notices.",
+    part: "All of it",
+    stack: ["Go", "Ruby on Rails", "Next.js", "Postgres", "Redis"],
+    before: "One provider, and a bad day when it's having one.",
+    after: "Six of them, ready to take over from each other.",
+    steps: ["Your app asks for one email to be sent.", "The first provider is having a bad day.", "The next one picks it up.", "If the email itself is the problem, it stops and says so."],
+    link: { label: "See the code", href: "https://github.com/courierX-dev/courierx" },
+  },
+  {
+    slug: "nullapt", name: "nullApt", print: true, whose: "Mine, open source",
+    line: "A safer way to add new skills to your AI tools",
+    did: "Would you run a stranger's code? Check its papers first.",
+    part: "All of it",
+    stack: ["Go", "WebAssembly", "Next.js", "Postgres"],
+    before: "Install it, and hope it only does what it says.",
+    after: "Signed by its author, and shut out of anything it didn't ask for.",
+    steps: ["Get a skill with one command.", "Its signature gets checked before anything runs.", "It runs in a box of its own.", "It can only touch what it declared up front."],
+    link: { label: "See the code", href: "https://github.com/nullapt/nullapt" },
+    brand: "#16A34A", phone: nullaptPhone,
+    shot: { src: nullapt, alt: "nullApt home page: the secure package manager for MCP skills, with a list of skills" },
+    note: "The skills listed here are examples.",
+  },
+  {
+    slug: "peeksy", name: "Peeksy", print: true, whose: "Mine",
+    line: "Short links that look good when you share them",
+    did: "Great link. Shame about the preview.",
+    part: "All of it",
+    stack: ["TypeScript", "Cloudflare Workers", "Next.js", "Sanity"],
+    before: "A random crop and half a title.",
+    after: "The picture and the words you chose.",
+    steps: ["Paste a long link.", "Design what people see before they tap.", "Share the short one.", "It shows up looking the way you meant it to."],
+    link: { label: "peeksy.space", href: "https://peeksy.space" },
+    brand: "#A954F7", phone: peeksyPhone,
+    shot: { src: peeksy, alt: "Peeksy's studio for designing link previews" },
+    note: "The links and numbers here are made up.",
+  },
+  {
+    slug: "tiximo", name: "Tiximo", print: true, noLogo: true, whose: "Mine, in the works",
+    line: "A chat bot that finds concerts and parties near you",
+    did: "“So what's happening tonight?” Finally, an answer.",
+    part: "All of it",
+    stack: ["TypeScript", "Telegram", "Discord", "Postgres", "Redis"],
+    before: "Five group chats, and still no plan.",
+    after: "One question, and somewhere to be.",
+    steps: ["Ask the way you'd ask a friend.", "It works out the place, the music and the day.", "Back comes what's on near you.", "It all happens in the chat you already use."],
+  },
+  {
+    slug: "collabo", name: "Collabo", print: true, whose: "Mine, new design on the way",
+    line: "Buy together: split the cart, the delivery fee or the subscription",
+    did: "Split anything. Save everything.",
+    part: "Product, design and build",
+    stack: ["React Native", "Expo", "Next.js", "TypeScript"],
+    before: "A full cart. Then the delivery fee shows up.",
+    after: "Split it with people nearby, and everybody pays less.",
+    steps: ["Start a Collabo for the thing you all want.", "Invite people and set the rules.", "Everybody pays their share.", "The money is held until the deal goes through."],
+  },
 ];
 
-/** cut from an imaginary newspaper; short points only */
+/** how working together goes. Cut from an imaginary newspaper; short points only */
 export const clippings: { title: string; body: string }[] = [
-  { title: "First, who is it for?", body: "Before any code, we settle who needs this, what it has to do, and what can wait." },
-  { title: "Then, the build", body: "Technical calls get made early and explained in plain words, by someone still writing the code." },
-  { title: "Then, launch day", body: "Some of these products are my own, so I know what it's like to be the one waiting for it." },
+  { title: "First, we talk", body: "Tell me what you're making, who it's for and what's in the way. Messy is fine." },
+  { title: "Next, we choose", body: "You'll know what goes in the first version, what can wait, and why. In plain words." },
+  { title: "Then, it goes live", body: "I build it and get it to real people. Then we fix whatever they trip over." },
 ];
 
 export interface Need {
@@ -289,8 +458,9 @@ export const needs: Need[] = [
     id: "hiring",
     ask: "I'm hiring",
     gesture: "open",
-    answer: "That's my hand up, as a product engineer or a technical lead. What matters to me is whether the thing works for the people using it. Joining a team suits me as much as starting one.",
-    proof: "At Shipper I was one of several engineers, and built the part that puts customers' apps on their own domains.",
+    answer: "You need someone who can take a problem and come back with something people use. That's the job I'm after, as a product engineer or a technical lead, on your team or starting a new one.",
+    proof: "On Haulrr that meant the research, the screens, the mobile apps and the backend.",
+    proofLink: { label: "See Haulrr", href: "/work/haulrr" },
     cta: "Ask me about a role",
     subject: "A role you might like",
   },
@@ -298,9 +468,9 @@ export const needs: Need[] = [
     id: "lead",
     ask: "I need someone to lead the build",
     gesture: "one",
-    answer: "Together we decide what gets built first and what can wait. You get the technical calls in plain words, from a lead who is still building.",
-    proof: "It's happening now on Ișę, with a small team.",
-    proofLink: { label: "See Ișę", href: "/work/ise" },
+    answer: "Right now every decision lands on you, including the ones you'd rather not guess at. Hand me those. You'll hear what we're doing and why in plain words, from someone who's also building it.",
+    proof: "That's the job on RelayHelp, and it's live.",
+    proofLink: { label: "See RelayHelp", href: "/work/relayhelp" },
     cta: "Tell me about the build",
     subject: "I need a technical lead",
   },
@@ -308,8 +478,8 @@ export const needs: Need[] = [
     id: "idea",
     ask: "I have an idea and nothing else",
     gesture: "pinch",
-    answer: "That's enough to start. We find the one thing it has to do, bring that to life, and let real people use it before adding a second thing.",
-    proof: "Remote Dev Kit started as one annoyance. Now it's on the VS Code Marketplace.",
+    answer: "That's enough to start. We find the one thing it has to do, build that, and let real people use it before you spend money on the second thing.",
+    proof: "Remote Dev Kit started as one annoyance. Now anyone can install it in VS Code.",
     proofLink: { label: "See Remote Dev Kit", href: "/work/remote-dev-kit" },
     cta: "Tell me the idea",
     subject: "I have an idea",
@@ -318,8 +488,9 @@ export const needs: Need[] = [
     id: "stuck",
     ask: "Mine is half-built and stuck",
     gesture: "fist",
-    answer: "Send it over. You'll hear what's really in the way and what's worth keeping. Then we get it moving again, without starting over for the fun of it.",
-    proof: "On GIGA I moved a live system to new services one at a time, without changing the apps that used it.",
+    answer: "You've already put time and money into it. Send it over, and you'll hear what's in the way, what's worth keeping and what I'd do next. Starting again is the last resort.",
+    proof: "On GIGA, a live system got moved over piece by piece while people kept using the app.",
+    proofLink: { label: "See GIGA", href: "/work/giga" },
     cta: "Send me the half",
     subject: "It's half-built",
   },
@@ -327,9 +498,9 @@ export const needs: Need[] = [
     id: "nosy",
     ask: "I'm just being nosy",
     gesture: "shaka",
-    answer: "Best reason to be here. Things get built in public here, so there's plenty to look at and nothing to sign up for.",
-    proof: "The channel is where you can watch things get made.",
-    proofLink: { label: "Watch on YouTube", href: "https://youtube.com/@wavedidwhat" },
+    answer: "Best reason to be here. Nothing to sign up for. Have a look around, or go and see how the work gets designed.",
+    proof: "Four case studies are up on Behance so far.",
+    proofLink: { label: "See them on Behance", href: "https://www.behance.net/enochomosebi" },
     cta: "Say hi anyway",
     subject: "Just being nosy",
   },

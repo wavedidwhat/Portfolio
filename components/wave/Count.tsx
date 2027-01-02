@@ -86,6 +86,8 @@ export function Count() {
       <ol>
         {work.map((w, i) => (
           <li key={w.slug} className="sheet" data-tone={[0, 1, 2, 1, 0][i % 5]} ref={(el) => { sheets.current[i] = el; }}>
+            {/* where its page comes back to: Next won't jump to the sheet itself, because it is sticky */}
+            <span id={`did-${w.slug}`} className="sheet__spot" />
             <article className="did">
               <p className="did__name">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { wave } from "@/data/wave";
+import { Leave } from "./Leave";
 
 export function Mark() {
   return (
@@ -11,15 +13,16 @@ export function Mark() {
   );
 }
 
-export function Nav() {
+/** `back` is where a project's page returns to: the spot on the home page it was opened from */
+export function Nav({ back }: { back?: string }) {
   return (
     <header className="nav">
-      <Link href="/" className="nav__home" aria-label="Wave, home"><Mark /></Link>
+      {back ? <Leave to={back} /> : <Link href="/" className="nav__home" aria-label="Wave, home"><Mark /></Link>}
       <nav aria-label="Main">
         <Link href="/#work">My work</Link>
-        <Link href="/#who">About me</Link>
+        <Link href="/#who">How it works</Link>
         <Link href="/#needs">What I can do for you</Link>
-        <Link className="nav__cta" href="/#hi">Say hi</Link>
+        <a className="nav__cta" href={wave.call}>Book a call</a>
       </nav>
     </header>
   );
